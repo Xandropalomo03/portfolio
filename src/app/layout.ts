@@ -2,7 +2,7 @@ import { Component, computed, DOCUMENT, effect, inject, input } from '@angular/c
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
-import { cv, Lang, LANGS, SITE_URL } from './content';
+import { Lang, LANGS, profile, SITE_URL } from './content';
 import { ui } from './i18n';
 
 @Component({
@@ -38,8 +38,8 @@ export class Layout {
   readonly lang = input.required<Lang>();
   protected readonly t = computed(() => ui[this.lang()]);
   protected readonly nav = ['projects', 'blog', 'certificates', 'cv', 'contact'] as const;
-  protected readonly name = cv.name;
-  protected readonly contact = cv.contact;
+  protected readonly name = profile.name;
+  protected readonly contact = profile.contact;
   protected readonly year = new Date().getFullYear();
   protected readonly otherLang = computed<Lang>(() => (this.lang() === 'nl' ? 'en' : 'nl'));
 

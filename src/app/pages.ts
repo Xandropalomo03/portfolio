@@ -1,7 +1,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, Directive, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { certs, cv, Lang, MdPipe, posts, projects, seo, tr, TrPipe } from './content';
+import { certs, education, experience, Lang, MdPipe, posts, profile, projects, seo, skills, stats, tr, TrPipe } from './content';
 import { ui, WEB3FORMS_KEY } from './i18n';
 
 const cvPdf = (lang: Lang) => `/cv/Xandro-Palomo-Fernandez-CV-${lang.toUpperCase()}.pdf`;
@@ -11,7 +11,10 @@ const cvPdf = (lang: Lang) => `/cv/Xandro-Palomo-Fernandez-CV-${lang.toUpperCase
 abstract class Page {
   readonly lang = input.required<Lang>();
   protected readonly t = computed(() => ui[this.lang()]);
-  protected readonly cv = cv;
+  protected readonly profile = profile;
+  protected readonly experience = experience;
+  protected readonly education = education;
+  protected readonly skills = skills;
   protected readonly certs = certs;
 }
 
@@ -20,10 +23,10 @@ abstract class Page {
   imports: [RouterLink, TrPipe],
   template: `
     <section class="hero">
-      <img src="/assets/images/me.png" alt="{{ cv.name }}" width="140" height="140" />
+      <img src="/assets/images/me.png" alt="{{ profile.name }}" width="140" height="140" />
       <div>
-        <h1>{{ cv.name }}</h1>
-        <p class="lead">{{ cv.title | tr: lang() }}</p>
+        <h1>{{ profile.name }}</h1>
+        <p class="lead">{{ profile.title | tr: lang() }}</p>
         <div class="actions">
           <a class="btn primary" [routerLink]="['/', lang(), 'projects']">{{ t().viewProjects }}</a>
           <a class="btn" [href]="pdf()" download>{{ t().downloadCv }}</a>
@@ -32,24 +35,24 @@ abstract class Page {
     </section>
 
     <ul class="stats">
-      <li><strong>{{ sophos }}</strong><span>{{ t().statCerts }}</span></li>
+      <li><strong>{{ stats.sophos }}</strong><span>{{ t().statCerts }}</span></li>
       <li><strong>{{ projectCount }}</strong><span>{{ t().statProjects }}</span></li>
-      <li><strong>2018</strong><span>{{ t().statSince }}</span></li>
+      <li><strong>{{ stats.since }}</strong><span>{{ t().statSince }}</span></li>
     </ul>
 
     <section>
       <h2>{{ t().about }}</h2>
-      <h3 class="section-title">{{ t().aboutTitle }}</h3>
-      <div class="prose">@for (p of t().aboutStory; track $index) {<p>{{ p }}</p>}</div>
+      <h3 class="section-title">{{ profile.aboutTitle | tr: lang() }}</h3>
+      <div class="prose">@for (p of profile.about; track $index) {<p>{{ p | tr: lang() }}</p>}</div>
     </section>
 
     <section>
       <h2>{{ t().experience }}</h2>
-      @for (e of cv.experience; track $index) {
+      @for (e of experience; track $index) {
         <div class="entry">
           <div class="row"><strong>{{ e.role | tr: lang() }} – {{ e.org }}</strong><span class="muted">{{ e.period | tr: lang() }}</span></div>
           <p class="muted">{{ e.note | tr: lang() }}</p>
-          <ul>@for (b of e.bullets[lang()]; track $index) {<li>{{ b }}</li>}</ul>
+          <ul>@for (b of e.bullets; track $index) {<li>{{ b | tr: lang() }}</li>}</ul>
         </div>
       }
     </section>
@@ -71,7 +74,7 @@ abstract class Page {
     <section>
       <h2>{{ t().skills }}</h2>
       <dl class="skills">
-        @for (s of cv.skills; track $index) {
+        @for (s of skills; track $index) {
           <div>
             <dt>{{ s.cat | tr: lang() }} <small>{{ s.level | tr: lang() }}</small></dt>
             <dd>{{ s.items | tr: lang() }}</dd>
@@ -83,9 +86,9 @@ abstract class Page {
     <section>
       <h2>{{ t().education }}</h2>
       <ol class="timeline">
-        @for (e of cv.education; track $index) {
+        @for (e of education; track $index) {
           <li>
-            <span class="muted">{{ lang() === 'en' && e.periodEn ? e.periodEn : e.period }}</span>
+            <span class="muted">{{ e.period | tr: lang() }}</span>
             <strong>{{ e.what | tr: lang() }}</strong>
             <span class="muted">{{ e.school }}</span>
           </li>
@@ -108,15 +111,15 @@ abstract class Page {
       <p class="muted">{{ t().contactIntro }}</p>
       <div class="actions">
         <a class="btn primary" [routerLink]="['/', lang(), 'contact']">{{ t().contact }}</a>
-        <a class="btn" [href]="'https://' + cv.contact.linkedin" rel="noopener" target="_blank">LinkedIn ↗</a>
+        <a class="btn" [href]="'https://' + profile.contact.linkedin" rel="noopener" target="_blank">LinkedIn ↗</a>
       </div>
     </section>
   `,
 })
 export class Home extends Page {
-  protected readonly featured = projects.slice(0, 3);
+  protected readonly featured = projects.filter((p) => p.featured);
   protected readonly projectCount = projects.length;
-  protected readonly sophos = certs.filter((c) => tr(c.name, 'en').startsWith('Sophos')).length;
+  protected readonly stats = stats;
   protected readonly pdf = computed(() => cvPdf(this.lang()));
   constructor() {
     super();
@@ -274,31 +277,34 @@ export class Certificates extends Page {
         <a class="btn" [href]="pdf('en')" download>PDF EN</a>
       </div>
     </div>
-    <p class="prose">{{ cv.profile | tr: lang() }}</p>
+    <p class="prose">{{ profile.summary | tr: lang() }}</p>
 
     <h2>{{ t().experience }}</h2>
-    @for (e of cv.experience; track $index) {
+    @for (e of experience; track $index) {
       <div class="entry">
         <div class="row"><strong>{{ e.role | tr: lang() }} – {{ e.org }}</strong><span class="muted">{{ e.period | tr: lang() }}</span></div>
         <p class="muted">{{ e.note | tr: lang() }}</p>
-        <ul>@for (b of e.bullets[lang()]; track $index) {<li>{{ b }}</li>}</ul>
+        <ul>@for (b of e.bullets; track $index) {<li>{{ b | tr: lang() }}</li>}</ul>
       </div>
     }
 
     <h2>{{ t().education }}</h2>
-    @for (e of cv.education; track $index) {
+    @for (e of education; track $index) {
       <div class="entry">
-        <div class="row"><strong>{{ e.what | tr: lang() }}</strong><span class="muted">{{ lang() === 'en' && e.periodEn ? e.periodEn : e.period }}</span></div>
+        <div class="row"><strong>{{ e.what | tr: lang() }}</strong><span class="muted">{{ e.period | tr: lang() }}</span></div>
         <p class="muted">{{ e.school }}</p>
       </div>
     }
 
     <h2>{{ t().languages }}</h2>
-    <p>{{ cv.languages | tr: lang() }}</p>
+    <p>{{ languages() }}</p>
   `,
 })
 export class CvPage extends Page {
   protected readonly pdf = cvPdf;
+  protected readonly languages = computed(() =>
+    profile.languages.map((l) => `${tr(l.name, this.lang())} (${tr(l.level, this.lang())})`).join(' · '),
+  );
   constructor() {
     super();
     seo(() => ({ title: this.t().cv, description: this.t().metaCv }));
@@ -311,9 +317,9 @@ export class CvPage extends Page {
     <h1>{{ t().contact }}</h1>
     <p class="lead">{{ t().contactIntro }}</p>
     <ul class="list links">
-      <li><span>{{ t().email }}</span><a [href]="'mailto:' + cv.contact.email">{{ cv.contact.email }}</a></li>
-      <li><span>LinkedIn</span><a [href]="'https://' + cv.contact.linkedin" rel="noopener" target="_blank">{{ cv.contact.linkedin }}</a></li>
-      <li><span>GitHub</span><a [href]="'https://' + cv.contact.github" rel="noopener" target="_blank">{{ cv.contact.github }}</a></li>
+      <li><span>{{ t().email }}</span><a [href]="'mailto:' + profile.contact.email">{{ profile.contact.email }}</a></li>
+      <li><span>LinkedIn</span><a [href]="'https://' + profile.contact.linkedin" rel="noopener" target="_blank">{{ profile.contact.linkedin }}</a></li>
+      <li><span>GitHub</span><a [href]="'https://' + profile.contact.github" rel="noopener" target="_blank">{{ profile.contact.github }}</a></li>
     </ul>
     @if (key) {
       <form class="form" method="POST" action="https://api.web3forms.com/submit">

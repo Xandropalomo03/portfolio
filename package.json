@@ -8,7 +8,10 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "cv": "node cv/build.mjs",
-    "postbuild": "node scripts/postbuild.mjs"
+    "postbuild": "node scripts/postbuild.mjs",
+    "prebuild": "node scripts/prebuild.mjs",
+    "prestart": "node scripts/prebuild.mjs",
+    "test:content": "node scripts/content.test.mjs"
   },
   "private": true,
   "packageManager": "npm@11.19.0",

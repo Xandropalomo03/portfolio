@@ -1,5 +1,7 @@
 # Sveltia CMS: open /admin on the live site and sign in with a GitHub personal access token.
-# Every save is a commit to the repo; the host rebuilds the site from it.
+# Every save is a commit to the repo; Cloudflare rebuilds the site and a GitHub Action rebuilds the CV PDFs.
+# Each list is sorted automatically (newest first), so the order you add items in doesn't matter
+# except for skills and projects, where the list order is the display order.
 backend:
   name: github
   repo: Xandropalomo03/portfolio
@@ -14,29 +16,186 @@ _text: &text
     - { name: nl, label: Nederlands, widget: string }
     - { name: en, label: English, widget: string }
 
+_optional_text: &optional_text
+  widget: object
+  required: false
+  fields:
+    - { name: nl, label: Nederlands, widget: string, required: false }
+    - { name: en, label: English, widget: string, required: false }
+
+_long_text: &long_text
+  widget: object
+  fields:
+    - { name: nl, label: Nederlands, widget: text }
+    - { name: en, label: English, widget: text }
+
+_optional_long_text: &optional_long_text
+  widget: object
+  required: false
+  fields:
+    - { name: nl, label: Nederlands, widget: text, required: false }
+    - { name: en, label: English, widget: text, required: false }
+
+_optional_markdown: &optional_markdown
+  widget: object
+  required: false
+  fields:
+    - { name: nl, label: Nederlands, widget: markdown, required: false }
+    - { name: en, label: English, widget: markdown, required: false }
+
 _markdown: &markdown
   widget: object
   fields:
     - { name: nl, label: Nederlands, widget: markdown }
     - { name: en, label: English, widget: markdown }
 
+_on_site: &on_site { name: onSite, label: Zichtbaar op website, widget: boolean, default: true }
+_on_cv: &on_cv { name: onCv, label: Zichtbaar op cv, widget: boolean, default: true }
+_month: &month ['^\d{4}-(0[1-9]|1[0-2])$', 'JJJJ-MM, bv. 2025-01']
+_year: &year ['^\d{4}$', 'jaartal, bv. 2025']
+
 collections:
-  - name: content
-    label: Content
+  - name: cv
+    label: Cv & profiel
+    files:
+      - name: profile
+        label: Profiel
+        file: src/content/profile.json
+        fields:
+          - { name: name, label: Naam, widget: string }
+          - { name: title, label: Titel, <<: *text }
+          - { name: summary, label: Profieltekst (cv + cv-pagina), <<: *long_text }
+          - { name: aboutTitle, label: Titel over-mij (homepage), <<: *text }
+          - name: about
+            label: Over mij (alinea's op de homepage)
+            widget: list
+            fields: [{ name: nl, label: Nederlands, widget: text }, { name: en, label: English, widget: text }]
+          - { name: photo, label: Foto, widget: image }
+          - name: contact
+            label: Contact
+            widget: object
+            fields:
+              - { name: email, label: E-mail, widget: string }
+              - { name: linkedin, label: LinkedIn (zonder https://), widget: string }
+              - { name: github, label: GitHub (zonder https://), widget: string }
+              - { name: location, label: Gemeente, widget: string, required: false }
+              - { name: license, label: Rijbewijs, <<: *optional_text }
+          - name: languages
+            label: Talen
+            widget: list
+            summary: '{{fields.name.nl}} ({{fields.level.nl}})'
+            fields:
+              - { name: name, label: Taal, <<: *text }
+              - { name: level, label: Niveau, <<: *text }
+          - name: interests
+            label: Interesses
+            widget: list
+            summary: '{{fields.nl}}'
+            fields: [{ name: nl, label: Nederlands, widget: string }, { name: en, label: English, widget: string }]
+
+      - name: experience
+        label: Werkervaring
+        file: src/content/experience.json
+        fields:
+          - name: items
+            label: Werkervaring (wordt automatisch gesorteerd, nieuwste eerst)
+            widget: list
+            summary: '{{fields.start}} {{fields.org}}'
+            fields:
+              - { name: role, label: Functie, <<: *text }
+              - { name: org, label: Organisatie, widget: string }
+              - name: type
+                label: Soort
+                widget: select
+                default: job
+                options:
+                  - { label: Job, value: job }
+                  - { label: Stage, value: internship }
+                  - { label: Studentenjob, value: student-job }
+                  - { label: Freelance, value: freelance }
+                  - { label: Vrijwilliger, value: volunteer }
+              - { name: start, label: Start (JJJJ-MM), widget: string, pattern: *month }
+              - { name: end, label: Einde (JJJJ-MM, leeg = nog bezig), widget: string, required: false, pattern: *month }
+              - { name: period, label: Eigen periodetekst (optioneel, bv. 'zomer 2025'), <<: *optional_text }
+              - { name: note, label: Notitie onder de functie (optioneel), <<: *optional_text }
+              - name: bullets
+                label: Taken en resultaten
+                widget: list
+                summary: '{{fields.nl}}'
+                fields: [{ name: nl, label: Nederlands, widget: string }, { name: en, label: English, widget: string }]
+              - *on_site
+              - *on_cv
+
+      - name: education
+        label: Opleiding
+        file: src/content/education.json
+        fields:
+          - name: items
+            label: Opleidingen (wordt automatisch gesorteerd, nieuwste eerst)
+            widget: list
+            summary: '{{fields.start}} {{fields.school}}'
+            fields:
+              - { name: what, label: Opleiding, <<: *text }
+              - { name: school, label: School, widget: string }
+              - { name: start, label: Startjaar, widget: string, pattern: *year }
+              - { name: end, label: Eindjaar (leeg = nog bezig), widget: string, required: false, pattern: *year }
+              - *on_site
+              - *on_cv
+
+      - name: skills
+        label: Vaardigheden
+        file: src/content/skills.json
+        fields:
+          - name: items
+            label: Categorieën (volgorde = volgorde op site en cv)
+            widget: list
+            summary: '{{fields.cat.nl}} ({{fields.level.nl}})'
+            fields:
+              - { name: cat, label: Categorie, <<: *text }
+              - { name: level, label: Niveau (bv. basis, goed, expert), <<: *text }
+              - { name: items, label: Vaardigheden (komma-gescheiden), <<: *long_text }
+              - *on_site
+              - *on_cv
+
+      - name: certificates
+        label: Certificaten
+        file: src/content/certificates.json
+        fields:
+          - name: items
+            label: Certificaten (wordt automatisch gesorteerd, nieuwste eerst)
+            widget: list
+            summary: '{{fields.date}} {{fields.name.nl}}'
+            fields:
+              - { name: name, label: Naam, <<: *text }
+              - { name: issuer, label: Uitgever (bv. Sophos), widget: string }
+              - { name: date, label: Datum (JJJJ-MM), widget: string, pattern: *month }
+              - *on_site
+              - *on_cv
+
+  - name: website
+    label: Website
     files:
       - name: projects
         label: Projecten
         file: src/content/projects.json
         fields:
           - name: items
-            label: Projecten
+            label: Projecten (volgorde = volgorde op site en cv)
             widget: list
             summary: '{{fields.slug}}'
             fields:
               - { name: slug, label: Slug (url), widget: string, pattern: ['^[a-z0-9-]+$', 'kleine letters, cijfers en -'] }
-              - { name: year, label: Jaar, widget: string, required: false }
-              - { name: context, label: Context (school/vak/type), <<: *text }
-              - { name: tags, label: Tags, widget: list }
+              - { name: title, label: Titel, <<: *text }
+              - { name: year, label: Jaar of periode, widget: string, required: false }
+              - *on_site
+              - *on_cv
+              - { name: featured, label: Uitgelicht op de homepage, widget: boolean, default: false }
+              - { name: ongoing, label: Nog in ontwikkeling (label op de cv), widget: boolean, default: false }
+              - { name: cvContext, label: 'Cv: ondertitel (bv. Teamproject (4))', <<: *optional_text }
+              - { name: cvSummary, label: 'Cv: korte beschrijving (nodig als zichtbaar op cv)', <<: *optional_long_text }
+              - { name: context, label: 'Website: context (school/vak/type)', <<: *optional_text }
+              - { name: summary, label: 'Website: samenvatting (nodig als zichtbaar op website)', <<: *optional_text }
+              - { name: tags, label: Tags, widget: list, required: false }
               - { name: image, label: Afbeelding, widget: image, required: false }
               - { name: github, label: GitHub-link, widget: string, required: false }
               - name: downloads
@@ -46,9 +205,8 @@ collections:
                 fields:
                   - { name: label, label: Knoptekst, <<: *text }
                   - { name: url, label: Bestand, widget: file, media_folder: /public/assets/documents, public_folder: /assets/documents }
-              - { name: title, label: Titel, <<: *text }
-              - { name: summary, label: Samenvatting, <<: *text }
-              - { name: body, label: Inhoud, <<: *markdown }
+              - { name: body, label: 'Website: inhoud (nodig als zichtbaar op website)', <<: *optional_markdown }
+
       - name: posts
         label: Blog
         file: src/content/posts.json
@@ -64,14 +222,3 @@ collections:
               - { name: title, label: Titel, <<: *text }
               - { name: summary, label: Samenvatting, <<: *text }
               - { name: body, label: Inhoud, <<: *markdown }
-      - name: certificates
-        label: Certificaten
-        file: src/content/certificates.json
-        fields:
-          - name: items
-            label: Certificaten (nieuwste eerst; de 4 bovenste staan op de homepage)
-            widget: list
-            summary: '{{fields.date}} {{fields.name.nl}}'
-            fields:
-              - { name: name, label: Naam, <<: *text }
-              - { name: date, label: Datum (MM/JJJJ), widget: string, pattern: ['^\d{2}/\d{4}$', 'bv. 05/2025'] }

@@ -1,10 +1,8 @@
 import { effect, inject, Pipe, PipeTransform } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { marked } from 'marked';
-import cvData from '../../cv/cv-data.json';
-import projectsFile from '../content/projects.json';
-import postsFile from '../content/posts.json';
-import certsFile from '../content/certificates.json';
+// Written by scripts/prebuild.mjs: only what is marked "Zichtbaar op website".
+import content from './generated/content.json';
 import site from '../content/site.json';
 
 export const SITE_URL = site.url;
@@ -24,6 +22,7 @@ export interface Project {
   title: Text;
   summary: Text;
   body: Text;
+  featured: boolean;
 }
 export interface Post {
   slug: string;
@@ -34,10 +33,14 @@ export interface Post {
   body: Text;
 }
 
-export const cv = cvData;
-export const projects: Project[] = projectsFile.items;
-export const certs: { name: Text; date: string }[] = certsFile.items;
-export const posts: Post[] = (postsFile.items as Post[]).sort((a, b) => b.date.localeCompare(a.date));
+export const profile = content.profile;
+export const experience = content.experience;
+export const education = content.education;
+export const skills = content.skills;
+export const certs = content.certificates;
+export const stats = content.stats;
+export const projects: Project[] = content.projects;
+export const posts: Post[] = (content.posts as Post[]).sort((a, b) => b.date.localeCompare(a.date));
 
 export const tr = (v: Text | undefined, lang: Lang): string => (v && typeof v === 'object' ? v[lang] : (v ?? ''));
 
@@ -61,7 +64,7 @@ export function seo(page: () => { title: string; description: string; image?: st
   const meta = inject(Meta);
   effect(() => {
     const p = page();
-    const full = p.title ? `${p.title} · ${cv.name}` : cv.name;
+    const full = p.title ? `${p.title} · ${profile.name}` : profile.name;
     // Social previews don't render SVG, so fall back to the profile photo.
     const image = SITE_URL + (p.image && !p.image.endsWith('.svg') ? p.image : '/assets/images/me.png');
     title.setTitle(full);

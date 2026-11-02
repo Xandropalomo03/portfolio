@@ -1,0 +1,48 @@
+{
+  "items": [
+    {
+      "what": {
+        "nl": "Bachelor Elektronica-ICT – Cybersecurity & Cloud",
+        "en": "Bachelor Electronics-ICT – Cybersecurity & Cloud"
+      },
+      "school": "AP Hogeschool",
+      "start": "2025",
+      "end": "",
+      "onSite": true,
+      "onCv": true
+    },
+    {
+      "what": {
+        "nl": "Graduaat Systeem- en Netwerkbeheer",
+        "en": "Associate degree System and Network Administration"
+      },
+      "school": "AP Hogeschool",
+      "start": "2023",
+      "end": "2025",
+      "onSite": true,
+      "onCv": true
+    },
+    {
+      "what": {
+        "nl": "Bachelor Elektromechanica (eerste jaar, overgestapt naar IT)",
+        "en": "Bachelor Electromechanics (first year, switched to IT)"
+      },
+      "school": "AP Hogeschool",
+      "start": "2022",
+      "end": "2023",
+      "onSite": true,
+      "onCv": true
+    },
+    {
+      "what": {
+        "nl": "TSO Elektrische installatietechnieken (diploma secundair onderwijs)",
+        "en": "Technical secondary education, Electrical installation techniques (diploma)"
+      },
+      "school": "Don Bosco Hoboken",
+      "start": "2018",
+      "end": "2022",
+      "onSite": true,
+      "onCv": true
+    }
+  ]
+}

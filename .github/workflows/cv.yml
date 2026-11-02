@@ -7,8 +7,9 @@ on:
     branches: [main]
     paths:
       - 'cv/**'
-      - 'src/content/certificates.json'
-      - 'public/assets/images/me.png'
+      - 'src/content/**'
+      - 'scripts/content.mjs'
+      - 'public/assets/images/**'
   workflow_dispatch:
 
 permissions:
@@ -30,6 +31,8 @@ jobs:
           cache: npm
 
       - run: npm ci
+
+      - run: npm run test:content
 
       # No cv/private.json in CI, so only the public variant (without phone number) is committed.
       - run: npm run cv

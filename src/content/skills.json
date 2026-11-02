@@ -1,0 +1,100 @@
+{
+  "items": [
+    {
+      "cat": {
+        "nl": "Netwerken",
+        "en": "Networking"
+      },
+      "level": {
+        "nl": "goed",
+        "en": "good"
+      },
+      "items": {
+        "nl": "TCP/IP, DHCP, DNS, VLANs, routing & switching, Spanning Tree, firewalls (pfSense), 802.1X/MAB, RADIUS, IPv6, VPN (Tailscale, OpenVPN)",
+        "en": "TCP/IP, DHCP, DNS, VLANs, routing & switching, Spanning Tree, firewalls (pfSense), 802.1X/MAB, RADIUS, IPv6, VPN (Tailscale, OpenVPN)"
+      },
+      "onSite": true,
+      "onCv": true
+    },
+    {
+      "cat": {
+        "nl": "Besturingssystemen",
+        "en": "Operating systems"
+      },
+      "level": {
+        "nl": "goed – expert",
+        "en": "good – expert"
+      },
+      "items": {
+        "nl": "Windows Server, Active Directory, Windows 10/11, Linux (Ubuntu, Debian, Rocky, AlmaLinux), Kali Linux",
+        "en": "Windows Server, Active Directory, Windows 10/11, Linux (Ubuntu, Debian, Rocky, AlmaLinux), Kali Linux"
+      },
+      "onSite": true,
+      "onCv": true
+    },
+    {
+      "cat": {
+        "nl": "Programmeren & scripting",
+        "en": "Programming & scripting"
+      },
+      "level": {
+        "nl": "Python: goed – expert · PowerShell: basis – goed",
+        "en": "Python: good – expert · PowerShell: basic – good"
+      },
+      "items": {
+        "nl": "Python, PowerShell, Bash, TypeScript/Angular, C#/.NET, YAML/Ansible, Git & GitHub Actions",
+        "en": "Python, PowerShell, Bash, TypeScript/Angular, C#/.NET, YAML/Ansible, Git & GitHub Actions"
+      },
+      "onSite": true,
+      "onCv": true
+    },
+    {
+      "cat": {
+        "nl": "Cybersecurity",
+        "en": "Cybersecurity"
+      },
+      "level": {
+        "nl": "goed",
+        "en": "good"
+      },
+      "items": {
+        "nl": "pentesting & netwerkaanvallen (Scapy, MITM, IPv6 SLAAC), SOC/SIEM (Wazuh, Zeek), security-audits & risicoanalyse, DevSecOps (CodeQL, Trivy, gitleaks, WAF), threat modelling (STRIDE), cryptografie, incident response",
+        "en": "pentesting & network attacks (Scapy, MITM, IPv6 SLAAC), SOC/SIEM (Wazuh, Zeek), security audits & risk analysis, DevSecOps (CodeQL, Trivy, gitleaks, WAF), threat modelling (STRIDE), cryptography, incident response"
+      },
+      "onSite": true,
+      "onCv": true
+    },
+    {
+      "cat": {
+        "nl": "Cloud & virtualisatie",
+        "en": "Cloud & virtualisation"
+      },
+      "level": {
+        "nl": "basis",
+        "en": "basic"
+      },
+      "items": {
+        "nl": "Azure, Entra ID, Microsoft 365, Intune, Defender XDR, Docker (Compose, Swarm), Jenkins CI/CD, Ansible, VMware, Proxmox",
+        "en": "Azure, Entra ID, Microsoft 365, Intune, Defender XDR, Docker (Compose, Swarm), Jenkins CI/CD, Ansible, VMware, Proxmox"
+      },
+      "onSite": true,
+      "onCv": true
+    },
+    {
+      "cat": {
+        "nl": "Elektriciteit & hardware",
+        "en": "Electrical & hardware"
+      },
+      "level": {
+        "nl": "goed",
+        "en": "good"
+      },
+      "items": {
+        "nl": "elektrische installaties (huishoudelijk & industrieel), PLC (Siemens S7-1200), elektropneumatica, frequentieregelaars, kabelbeheer",
+        "en": "electrical installations (residential & industrial), PLC (Siemens S7-1200), electro-pneumatics, frequency drives, cabling"
+      },
+      "onSite": true,
+      "onCv": true
+    }
+  ]
+}

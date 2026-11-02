@@ -1,0 +1,86 @@
+{
+  "name": "Xandro Palomo Fernandez",
+  "title": {
+    "nl": "Student Cybersecurity & Cloud · Systeem- en netwerkbeheer",
+    "en": "Cybersecurity & Cloud student · System and network administration"
+  },
+  "summary": {
+    "nl": "Student Elektronica-ICT (Cybersecurity & Cloud) aan AP Hogeschool, met een graduaat Systeem- en Netwerkbeheer en een achtergrond in elektrische installaties. Ik combineer praktijkervaring in IT-support en netwerkmigraties met hands-on werk in security (SOC, audits, pentesting), netwerktoegangscontrole en infrastructure as code. Ik begrijp infrastructuur van de kabel tot de cloud en zoek een omgeving waar ik systemen veilig kan bouwen, automatiseren en beheren.",
+    "en": "Electronics-ICT student (Cybersecurity & Cloud) at AP University of Applied Sciences, with an associate degree in System and Network Administration and a background in electrical installations. I combine hands-on experience in IT support and network migrations with practical work in security (SOC, audits, pentesting), network access control and infrastructure as code. I understand infrastructure from the cable to the cloud and am looking for a place where I can build, automate and run systems securely."
+  },
+  "aboutTitle": {
+    "nl": "Van elektriciteit naar cybersecurity",
+    "en": "From electricity to cybersecurity"
+  },
+  "about": [
+    {
+      "nl": "Mijn traject begon met elektrische installatietechnieken aan Don Bosco Hoboken. Daar legde ik een stevige basis in huishoudelijke en industriële installaties, PLC-programmering en elektropneumatica. Die praktijkgerichte achtergrond leerde me systematisch denken, nauwkeurig werken en infrastructuur tot op het fysieke niveau begrijpen.",
+      "en": "My path started with electrical installation techniques at Don Bosco Hoboken, where I built a solid foundation in residential and industrial installations, PLC programming and electro-pneumatics. That hands-on background taught me to think systematically, work precisely and understand infrastructure down to the physical layer."
+    },
+    {
+      "nl": "Na een jaar elektromechanica koos ik resoluut voor IT. Ik behaalde mijn graduaat Systeem- en Netwerkbeheer aan AP Hogeschool en deed praktijkervaring op als first-line support bij IXT, waar ik ook meewerkte aan on-site installaties en switchmigraties. Vandaag studeer ik Elektronica-ICT met de afstudeerrichting Cybersecurity & Cloud.",
+      "en": "After a year of electromechanics I made a clear switch to IT. I earned my associate degree in System and Network Administration at AP Hogeschool and gained hands-on experience as first-line support at IXT, where I also helped with on-site installations and switch migrations. Today I study Electronics-ICT, majoring in Cybersecurity & Cloud."
+    },
+    {
+      "nl": "Die combinatie van elektrische en IT-kennis geeft me een eigen perspectief: ik begrijp zowel de fysieke als de digitale laag van een infrastructuur, wat bijzonder waardevol is in netwerkontwerp en OT/IT-beveiliging. Ik zoek uitdagingen waarin ik die breedte kan inzetten en kan blijven groeien.",
+      "en": "Combining electrical and IT knowledge gives me a distinct perspective: I understand both the physical and the digital layer of an infrastructure, which is especially valuable in network design and OT/IT security. I am looking for challenges where I can put that breadth to work and keep growing."
+    }
+  ],
+  "photo": "/assets/images/me.png",
+  "contact": {
+    "email": "xandropalomo03@hotmail.com",
+    "linkedin": "linkedin.com/in/xandro-palomo-fernandez-0315b8327",
+    "github": "github.com/Xandropalomo03",
+    "location": "",
+    "license": {
+      "nl": "Rijbewijs B",
+      "en": "Driving licence B"
+    }
+  },
+  "languages": [
+    {
+      "name": {
+        "nl": "Nederlands",
+        "en": "Dutch"
+      },
+      "level": {
+        "nl": "vloeiend",
+        "en": "fluent"
+      }
+    },
+    {
+      "name": {
+        "nl": "Engels",
+        "en": "English"
+      },
+      "level": {
+        "nl": "vloeiend",
+        "en": "fluent"
+      }
+    },
+    {
+      "name": {
+        "nl": "Spaans",
+        "en": "Spanish"
+      },
+      "level": {
+        "nl": "conversationeel",
+        "en": "conversational"
+      }
+    }
+  ],
+  "interests": [
+    {
+      "nl": "Judo",
+      "en": "Judo"
+    },
+    {
+      "nl": "airsoft",
+      "en": "airsoft"
+    },
+    {
+      "nl": "homelab en zelfgebouwde tools (ESP32, Proxmox)",
+      "en": "homelab and self-built tools (ESP32, Proxmox)"
+    }
+  ]
+}

@@ -1,6 +1,78 @@
 {
   "items": [
     {
+      "slug": "cloud-nac",
+      "year": "2026",
+      "context": {
+        "nl": "",
+        "en": ""
+      },
+      "tags": [],
+      "image": "",
+      "github": "",
+      "downloads": [],
+      "title": {
+        "nl": "Cloud-NAC-migratie",
+        "en": "Cloud NAC migration"
+      },
+      "summary": {
+        "nl": "",
+        "en": ""
+      },
+      "body": {
+        "nl": "",
+        "en": ""
+      },
+      "onSite": false,
+      "onCv": true,
+      "featured": false,
+      "ongoing": true,
+      "cvContext": {
+        "nl": "Teamproject (4) voor een echte klant",
+        "en": "Team project (4) for a real client"
+      },
+      "cvSummary": {
+        "nl": "Migratie van lokale RADIUS naar cloud-NAC: PacketFence en een Omada-controller achter pfSense, 802.1X/MAB bekabeld en draadloos met dynamische VLANs. Volgende fases: rollen via Entra ID-groepen, EAP-TLS met certificaten via Intune, en PacketFence in Azure via IPsec/RadSec. Volledig gedocumenteerd als MkDocs-site.",
+        "en": "Migrating on-premises RADIUS to cloud NAC: PacketFence and an Omada controller behind pfSense, wired and wireless 802.1X/MAB with dynamic VLANs. Next phases: roles from Entra ID groups, EAP-TLS with certificates via Intune, and PacketFence in Azure over IPsec/RadSec. Fully documented as an MkDocs site."
+      }
+    },
+    {
+      "slug": "audithound",
+      "year": "2026",
+      "context": {
+        "nl": "",
+        "en": ""
+      },
+      "tags": [],
+      "image": "",
+      "github": "",
+      "downloads": [],
+      "title": {
+        "nl": "AuditHound",
+        "en": "AuditHound"
+      },
+      "summary": {
+        "nl": "",
+        "en": ""
+      },
+      "body": {
+        "nl": "",
+        "en": ""
+      },
+      "onSite": false,
+      "onCv": true,
+      "featured": false,
+      "ongoing": true,
+      "cvContext": {
+        "nl": "Eigen project",
+        "en": "Personal project"
+      },
+      "cvSummary": {
+        "nl": "Desktoptool voor geautoriseerde security-audits van domeinen: 22 parallelle checks (DNS, SPF/DMARC/DKIM, TLS, security headers, CORS, poorten, subdomain takeover, WAF, gelekte secrets) met live resultaten en een klantklaar PDF-rapport. Python 3.12, FastAPI, Vue 3, plugin-architectuur, uitgebreide pytest-suite en CI met CodeQL en gitleaks.",
+        "en": "Desktop tool for authorised domain security audits: 22 parallel checks (DNS, SPF/DMARC/DKIM, TLS, security headers, CORS, ports, subdomain takeover, WAF, leaked secrets) with live results and a client-ready PDF report. Python 3.12, FastAPI, Vue 3, plugin architecture, extensive pytest suite and CI with CodeQL and gitleaks."
+      }
+    },
+    {
       "slug": "iac-keycloak",
       "year": "2025 – 2026",
       "context": {
@@ -39,6 +111,18 @@
       "body": {
         "nl": "## Over dit project\n\nEindproject (Magnum Opus) voor het vak Infrastructure as Code. Het doel: een volledige authenticatie-infrastructuur op basis van Keycloak automatiseren. Niet enkel de installatie, maar ook de configuratie, de beveiliging en een testomgeving. Van lege VM-snapshots naar een werkende omgeving met één commando.\n\n## Architectuur\n\n![Opstelling van het IaC-project](/assets/images/diagrams/iac-keycloak.svg)\n\n- **pfSense 2.7**: firewall en NAT voor het interne LAN\n- **DNS + Tailscale subnet router** (AlmaLinux 9): interne DNS en de ingang voor beheer\n- **PostgreSQL** op een aparte server, bewust gescheiden van Keycloak\n- **Keycloak 26** (Java 21, systemd) als identity- en access-managementplatform\n- **Control node** buiten het netwerk (Ubuntu 24.04, Ansible), zoals een beheerder op een externe werkplek\n\n## Het bootstrap-probleem\n\nAnsible werkt via SSH, maar de control node staat buiten het afgeschermde LAN. Tailscale lost dat op, maar moet eerst zelf op een interne server geïnstalleerd worden: een kip-en-ei-probleem. De oplossing is een volledig geautomatiseerde workflow:\n\n1. Ansible maakt op pfSense een **tijdelijke port forward** (WAN:2222 → DNS-server:22).\n2. Via die opening installeert Ansible **Tailscale** op de DNS-server als subnet router voor 192.168.1.0/24. ACLs en autoApprovers zorgen dat er niets manueel goedgekeurd moet worden.\n3. Na een connectiviteitstest **verwijdert Ansible de port forward** opnieuw. Er blijft geen enkele permanente opening in de firewall.\n\n## Keycloak en realm-automatisatie\n\nKeycloak wordt als tar.gz van de officiële releases geïnstalleerd en draait als systemd-service, met de admin-credentials in een apart environment-bestand (mode 0600). Na de opstart maakt Ansible via `kcadm.sh` automatisch een testrealm aan met een demo-client en testgebruikers. Wachtwoorden worden gezet in taken met `no_log`, zodat ze nooit in de output verschijnen.\n\n![Automatisch aangemaakte testgebruikers](/assets/images/iac-keycloak-users.jpg)\n\n## Idempotentie\n\nEen playbook mag een tweede keer draaien zonder alles opnieuw te doen. De eerste run toont de wijzigingen per server, de tweede run grotendeels `changed=0`:\n\n![Eerste run](/assets/images/iac-recap-first-run.jpg)\n\n![Tweede run](/assets/images/iac-recap-second-run.jpg)\n\n## Security\n\n- Geen permanente WAN-openingen na de bootstrap\n- Een **Linux-baseline** op elke server: SELinux blijft actief, firewall en tijdsynchronisatie\n- Alle gevoelige waarden in **Ansible Vault**\n- Dynamische inventory en hostvars, zonder hardcoded IP's in de bootstrap-logica\n\n## Volgende stap\n\nEen DMZ met een NGINX reverse proxy en TLS via Let's Encrypt, zodat Keycloak veilig publiek bereikbaar wordt.\n\n## Wat ik leerde\n\nHet bootstrap-probleem oplossen, idempotente rollen schrijven en secrets van bij het begin in Vault zetten in plaats van achteraf. De volledige uitwerking, met alle problemen en oplossingen, staat in de documentatie en op GitHub.",
         "en": "## About this project\n\nFinal project (Magnum Opus) for the Infrastructure as Code course. The goal: fully automate an authentication infrastructure built on Keycloak. Not just the installation, but also the configuration, the security and a test environment. From empty VM snapshots to a working environment with a single command.\n\n## Architecture\n\n![IaC project setup](/assets/images/diagrams/iac-keycloak.svg)\n\n- **pfSense 2.7**: firewall and NAT for the internal LAN\n- **DNS + Tailscale subnet router** (AlmaLinux 9): internal DNS and the entry point for management\n- **PostgreSQL** on its own server, deliberately separated from Keycloak\n- **Keycloak 26** (Java 21, systemd) as the identity and access management platform\n- **Control node** outside the network (Ubuntu 24.04, Ansible), like an admin working from a remote workstation\n\n## The bootstrap problem\n\nAnsible works over SSH, but the control node sits outside the protected LAN. Tailscale solves that, but first has to be installed on an internal server itself: a chicken-and-egg problem. The solution is a fully automated workflow:\n\n1. Ansible creates a **temporary port forward** on pfSense (WAN:2222 → DNS server:22).\n2. Through that opening Ansible installs **Tailscale** on the DNS server as a subnet router for 192.168.1.0/24. ACLs and autoApprovers mean nothing has to be approved by hand.\n3. After a connectivity test **Ansible removes the port forward** again. No permanent opening is left in the firewall.\n\n## Keycloak and realm automation\n\nKeycloak is installed from the official tar.gz release and runs as a systemd service, with the admin credentials in a separate environment file (mode 0600). After startup Ansible uses `kcadm.sh` to create a test realm with a demo client and test users. Passwords are set in tasks marked `no_log`, so they never show up in the output.\n\n![Automatically created test users](/assets/images/iac-keycloak-users.jpg)\n\n## Idempotency\n\nA playbook should be able to run again without redoing everything. The first run shows the changes per server, the second run mostly `changed=0`:\n\n![First run](/assets/images/iac-recap-first-run.jpg)\n\n![Second run](/assets/images/iac-recap-second-run.jpg)\n\n## Security\n\n- No permanent WAN openings after the bootstrap\n- A **Linux baseline** on every server: SELinux stays enforcing, firewall and time sync\n- Every sensitive value in **Ansible Vault**\n- Dynamic inventory and hostvars, with no hardcoded IPs in the bootstrap logic\n\n## Next step\n\nA DMZ with an NGINX reverse proxy and TLS through Let's Encrypt, so Keycloak can be exposed publicly in a safe way.\n\n## What I learned\n\nSolving the bootstrap problem, writing idempotent roles and putting secrets in Vault from day one instead of afterwards. The full write-up, including every problem and its fix, is in the documentation and on GitHub."
+      },
+      "onSite": true,
+      "onCv": true,
+      "featured": true,
+      "ongoing": false,
+      "cvContext": {
+        "nl": "Eindproject Infrastructure as Code",
+        "en": "Infrastructure as Code final project"
+      },
+      "cvSummary": {
+        "nl": "Volledig geautomatiseerde uitrol met Ansible van Keycloak met PostgreSQL op een aparte server, inclusief pfSense-bootstrap, Tailscale subnet routing en ACLs, dynamische inventory, Ansible Vault voor secrets en een Linux-baseline (SELinux, firewall, tijdsync).",
+        "en": "Fully automated Ansible deployment of Keycloak with PostgreSQL on a separate server, including pfSense bootstrap, Tailscale subnet routing and ACLs, dynamic inventory, Ansible Vault for secrets and a Linux baseline (SELinux, firewall, time sync)."
       }
     },
     {
@@ -72,6 +156,18 @@
       "body": {
         "nl": "## Over dit project\n\nMet een team van vijf bouwden we voor Blue Team Security een volledig werkend Security Operations Center voor een referentieorganisatie in de energie- en mobiliteitssector, opgebouwd volgens het CyberFundamentals Framework (CyFun) op niveau BASIC.\n\n## Architectuur\n\n![Opstelling van het SOC](/assets/images/diagrams/soc-wazuh-zeek.svg)\n\npfSense scheidt twee netwerken: een **officenetwerk** met Active Directory en een Windows 11-werkstation, en een **SOC-netwerk** met de Wazuh-server en een case-management-VM.\n\n## Logstromen\n\n- **Wazuh-agents** op de Windows-systemen sturen Event Logs, Sysmon- en audit-events door.\n- **Zeek** op pfSense monitort het officenetwerk passief. De JSON-logs (verbindingen, DNS, TLS, HTTP) gaan elke minuut via SCP met key-authenticatie naar de Wazuh-server.\n- **pfSense** stuurt zijn firewall-events via syslog naar Wazuh.\n\n## Detectie\n\nWazuh draait als all-in-one (manager, indexer en dashboard) op AlmaLinux. Onze eigen regels zijn opgebouwd in twee lagen: een basisregel voor het losse event en een correlatieregel die pas afgaat bij een drempel of patroon.\n\n- **Brute force**: 10 foutieve logins binnen 120 seconden\n- **Afwijkende logins**: gebruikers en admins die inloggen buiten hun verwachte tijdzone\n- **Netwerkdetecties** op de Zeek-logs\n- Eigen dashboards om de alerts op te volgen\n\n## Automatische opvolging\n\nBij een brute-force-alert start Wazuh een eigen Python-integratie die automatisch een case aanmaakt in **Flowintel** en de indicatoren bewaart in **MISP** (threat intelligence). Losse mislukte logins maken bewust geen case aan, enkel de correlatieregel.\n\n## Daarnaast\n\nRisicoanalyse, asset management met een open-source CMDB (Datagerry), OSINT- en dark-web-monitoring, incident response-plannen, een business continuity plan en disaster recovery-plannen voor ransomware en stroomuitval.",
         "en": "## About this project\n\nIn a team of five we built a fully working Security Operations Center for Blue Team Security, for a reference organisation in the energy and mobility sector, following the CyberFundamentals Framework (CyFun) at BASIC level.\n\n## Architecture\n\n![SOC setup](/assets/images/diagrams/soc-wazuh-zeek.svg)\n\npfSense separates two networks: an **office network** with Active Directory and a Windows 11 workstation, and a **SOC network** with the Wazuh server and a case management VM.\n\n## Log flows\n\n- **Wazuh agents** on the Windows systems forward Event Logs, Sysmon and audit events.\n- **Zeek** on pfSense passively monitors the office network. Its JSON logs (connections, DNS, TLS, HTTP) are copied to the Wazuh server every minute over SCP with key authentication.\n- **pfSense** sends its firewall events to Wazuh over syslog.\n\n## Detection\n\nWazuh runs as an all-in-one deployment (manager, indexer and dashboard) on AlmaLinux. Our own rules have two layers: a base rule for the single event and a correlation rule that only fires on a threshold or pattern.\n\n- **Brute force**: 10 failed logins within 120 seconds\n- **Unusual logins**: users and admins signing in outside their expected time zone\n- **Network detections** on the Zeek logs\n- Custom dashboards to follow up on alerts\n\n## Automated follow-up\n\nOn a brute-force alert Wazuh runs our own Python integration that automatically opens a case in **Flowintel** and stores the indicators in **MISP** (threat intelligence). Single failed logins deliberately don't open a case, only the correlation rule does.\n\n## Also\n\nRisk analysis, asset management with an open-source CMDB (Datagerry), OSINT and dark web monitoring, incident response plans, a business continuity plan and disaster recovery plans for ransomware and power outages."
+      },
+      "onSite": true,
+      "onCv": true,
+      "featured": true,
+      "ongoing": false,
+      "cvContext": {
+        "nl": "Teamproject Blue Team Security (5)",
+        "en": "Blue Team Security team project (5)"
+      },
+      "cvSummary": {
+        "nl": "SOC opgezet met een Wazuh-server op AlmaLinux en agents op Windows, eigen detectieregels (brute force, logins buiten de verwachte tijdzone) en dashboards. Zeek op pfSense stuurt netwerklogs naar Wazuh. Aangevuld met incident response-, BCP- en DRP-plannen.",
+        "en": "Built a SOC with a Wazuh server on AlmaLinux and Windows agents, custom detection rules (brute force, logins outside the expected time zone) and dashboards. Zeek on pfSense feeds network logs into Wazuh. Complemented with incident response, BCP and DRP plans."
       }
     },
     {
@@ -113,6 +209,18 @@
       "body": {
         "nl": "## Over dit project\n\nHet Spanning Tree Protocol (STP) is ontworpen om netwerklussen te voorkomen in infrastructuren met redundante verbindingen. Maar hetzelfde protocol dat netwerken stabiel houdt, kan ook misbruikt worden om er volledige controle over te krijgen.\n\nIn dit zelfstandig onderzoeksproject duik ik in de werking van STP, de kwetsbaarheden ervan en hoe aanvallers via Root Bridge Spoofing (STP Mangling) een man-in-the-middle-positie verkrijgen over het volledige netwerk, inclusief alle VLANs.\n\n![STP-topologie](/assets/images/STP2.png)\n\n## Hoe werkt STP?\n\nVoordat je de aanval begrijpt, moet je het protocol kennen. STP bouwt een lusvrije topologie via vier kernconcepten.\n\n- **Root Bridge**: elke switch heeft een Bridge ID (prioriteit + MAC-adres). De switch met het laagste Bridge ID wordt Root Bridge, het referentiepunt van het hele netwerk.\n- **Path Cost**: elke switch kiest het pad naar de Root Bridge met de laagste cumulatieve cost. Snellere verbindingen (10 Gbps = cost 2) krijgen voorrang op tragere (100 Mbps = cost 19).\n- **Poorttypen**: de Root Port is het beste pad naar de Root Bridge, een Designated Port stuurt verkeer door en een Alternate Port is geblokkeerd als back-up bij storing.\n- **BPDU's**: switches communiceren via Bridge Protocol Data Units. Daarmee leren ze de topologie kennen, kiezen ze de Root Bridge en detecteren ze wijzigingen.\n\n## STP Mangling: de aanval\n\nSTP heeft een groot zwak punt: het vertrouwt blindelings op BPDU's zonder authenticatie. Aanvallers misbruiken dat op drie manieren.\n\n### Root Bridge Spoofing\n\nDe aanvaller verlaagt de prioriteitswaarde van zijn toestel zodat zijn Bridge ID lager wordt dan dat van de huidige Root Bridge, en stuurt BPDU's met dat lagere ID het netwerk in. Alle switches herconfigureren hun topologie en aanvaarden de aanvaller als nieuwe Root Bridge. Daarna stroomt al het verkeer, over alle VLANs, via zijn toestel.\n\n### BPDU Flooding\n\nDe aanvaller overspoelt het netwerk met BPDU-pakketten. Switches moeten zich constant herconfigureren, wat leidt tot instabiele topologie, hogere latency en tijdelijke uitval. Zelfs zonder Root Bridge te worden kan een aanvaller het netwerk zo lamleggen.\n\n### Man-in-the-middle via STP\n\nAls Root Bridge loopt het verkeer tussen netwerksegmenten via de aanvaller. Die kan wachtwoorden, e-mails en vertrouwelijke data onderscheppen, inhoud manipuleren voor session hijacking, of verdere aanvallen zoals ARP- en DNS-spoofing uitvoeren. Zonder STP-monitoring blijft dit onopgemerkt.\n\n![Yersinia op Kali Linux](/assets/images/kali.png)\n\n## Hoe bescherm je je netwerk?\n\n- **BPDU Guard**: op edge-poorten (eindtoestellen). Zodra er een BPDU binnenkomt, gaat de poort onmiddellijk in error-disabled. Zo kan een onbevoegd toestel nooit Root Bridge worden.\n- **Root Guard**: op poorten naar andere switches. Komt er een superieure BPDU (lager Bridge ID) binnen, dan blokkeert Root Guard de poort tijdelijk en herstelt ze zichzelf zodra de dreiging weg is.\n- **PortFast**: laat edge-poorten meteen forwarden zonder de STP-wachttijd van 30 seconden. Combineer het altijd met BPDU Guard.\n- **Monitoring en vaste prioriteiten**: stel vaste prioriteiten in op kritieke switches en volg STP-logs actief op voor onverwachte Root Bridge-wijzigingen.\n\n## Meer weten?\n\nHet volledige onderzoeksdocument behandelt de gedetailleerde STP-werking, path cost-berekeningen, port state machines, alle aanvalstechnieken en een praktijkdemonstratie met Yersinia op Kali Linux.",
         "en": "## About this project\n\nThe Spanning Tree Protocol (STP) is designed to prevent loops in networks with redundant links. But the same protocol that keeps a network stable can also be abused to take full control of it.\n\nIn this independent research project I dig into how STP works, its weaknesses, and how attackers use Root Bridge spoofing (STP Mangling) to gain a man-in-the-middle position over the entire network, including every VLAN.\n\n![STP topology](/assets/images/STP2.png)\n\n## How does STP work?\n\nTo understand the attack you first need to know the protocol. STP builds a loop-free topology from four core concepts.\n\n- **Root Bridge**: every switch has a Bridge ID (priority + MAC address). The switch with the lowest Bridge ID becomes Root Bridge, the reference point for the whole network.\n- **Path cost**: each switch picks the path to the Root Bridge with the lowest cumulative cost. Faster links (10 Gbps = cost 2) win over slower ones (100 Mbps = cost 19).\n- **Port roles**: the Root Port is the best path to the Root Bridge, a Designated Port forwards traffic and an Alternate Port stays blocked as a backup.\n- **BPDUs**: switches talk through Bridge Protocol Data Units. With them they learn the topology, elect the Root Bridge and detect changes.\n\n## STP Mangling: the attack\n\nSTP has one big weakness: it blindly trusts BPDUs without any authentication. Attackers abuse that in three ways.\n\n### Root Bridge spoofing\n\nThe attacker lowers their device's priority so its Bridge ID is lower than the current Root Bridge's, then sends BPDUs with that lower ID into the network. Every switch reconfigures and accepts the attacker as the new Root Bridge. From then on all traffic, across every VLAN, flows through the attacker's device.\n\n### BPDU flooding\n\nThe attacker floods the network with BPDU packets. Switches are forced to reconfigure constantly, causing an unstable topology, higher latency and temporary outages. Even without becoming Root Bridge, an attacker can bring the network down this way.\n\n### Man-in-the-middle through STP\n\nAs Root Bridge, traffic between network segments passes through the attacker. They can capture passwords, emails and confidential data, tamper with content for session hijacking, or launch further attacks such as ARP and DNS spoofing. Without STP monitoring this goes unnoticed.\n\n![Yersinia on Kali Linux](/assets/images/kali.png)\n\n## How do you protect your network?\n\n- **BPDU Guard**: on edge ports (end devices). As soon as a BPDU arrives the port is error-disabled, so an unauthorised device can never become Root Bridge.\n- **Root Guard**: on ports towards other switches. When a superior BPDU (lower Bridge ID) arrives, Root Guard blocks the port temporarily and restores it once the threat is gone.\n- **PortFast**: lets edge ports start forwarding immediately, skipping the 30-second STP delay. Always combine it with BPDU Guard.\n- **Monitoring and fixed priorities**: set fixed priorities on critical switches and actively watch STP logs for unexpected Root Bridge changes.\n\n## Want to know more?\n\nThe full research paper covers STP in detail, path cost calculations, port state machines, every attack technique and a hands-on demo with Yersinia on Kali Linux."
+      },
+      "onSite": true,
+      "onCv": false,
+      "featured": true,
+      "ongoing": false,
+      "cvContext": {
+        "nl": "",
+        "en": ""
+      },
+      "cvSummary": {
+        "nl": "",
+        "en": ""
       }
     },
     {
@@ -162,6 +270,18 @@
       "body": {
         "nl": "> Dit project is nog in ontwikkeling. De basisscripts werken, maar uitbreidingen zoals relatieve paden, automatische MAC-adresdetectie en een XML-schrijfmodus staan nog gepland.\n\n## Over dit project\n\nHandmatig een Windows Server-omgeving opzetten is tijdrovend en foutgevoelig. Dit project automatiseert het volledige proces via PowerShell: van het instellen van een servernaam en IP-adres tot het aanmaken van Active Directory-gebruikers, mappen en NTFS-rechten.\n\nAlle configuratiegegevens komen uit XML- en CSV-bestanden, elke wijziging wordt gelogd en het script herstart zichzelf na een reboot, zodat je er niet bij hoeft te blijven.\n\n## Wat werd gebouwd?\n\n- **Menu en automatisering**: een interactief menu (`Menu.ps1`) geeft toegang tot alle functies. Na een reboot gaat het script verder waar het gebleven was.\n- **Basisconfiguratie**: servernaam, IP-adressen, gateway en DNS voor Windows Server 2022 en Windows 10, op basis van een XML-bestand.\n- **Active Directory**: domain controller installeren, OU's, gebruikers en beveiligingsgroepen aanmaken uit CSV. Detecteert automatisch of een domein al bestaat.\n- **Mappen, shares en rechten**: mappenstructuur aanmaken, network shares instellen en NTFS- en share-rechten toekennen aan de juiste groepen.\n\n## De scriptstructuur\n\nEén startscript en twee modules, zodat functies herbruikbaar en overzichtelijk blijven.\n\n- **`Menu.ps1`**: toont alle opties en roept de juiste functie uit een module aan. Na een reboot start het opnieuw via een RunOnce-registersleutel.\n- **`algemeen.psm1`**: basisconfiguratie van een Windows-toestel (servernaam, netwerk) en het installatielogboek.\n- **`domainsettings.psm1`**: alles rond Active Directory: domain controller, OU's, gebruikers, groepen, mappen, shares en rechten.\n\nAlles wat het script doet, komt in een logbestand:\n\n```powershell\n# Elke wijziging wordt gelogd met datum en uur\nWrite-Log \"[$(Get-Date -Format 'dd/MM/yyyy HH:mm')] Servernaam ingesteld: SERVER01\"\n```\n\n## Configuratiebestanden\n\nAlle instellingen staan in externe bestanden, dus het script zelf hoeft niet aangepast te worden voor een nieuwe omgeving.\n\n| Bestand | Inhoud |\n| --- | --- |\n| `instellingen.xml` | servernaam, domeinnaam, IP- en MAC-adressen van de netwerkkaarten |\n| `users.csv` / `groups.csv` | domeingebruikers, beveiligingsgroepen en hun koppelingen |\n| `ou.txt` / `mappen.txt` | OU-structuur in Active Directory en mappenstructuur op schijf |\n| `rechten.csv` / `share.csv` | koppeling tussen mappen, shares en de groepen die er rechten op krijgen |\n\n## Zelf uitproberen?\n\nDownload de documentatie voor de volledige opdracht, of de ZIP met alle scripts. Lees eerst de README en gebruik het script enkel op virtuele machines.",
         "en": "> This project is still in development. The core scripts work, but extensions such as relative paths, automatic MAC address detection and an XML write mode are still planned.\n\n## About this project\n\nSetting up a Windows Server environment by hand is slow and error-prone. This project automates the whole process with PowerShell: from setting a server name and IP address to creating Active Directory users, folders and NTFS permissions.\n\nAll configuration comes from XML and CSV files, every change is logged and the script restarts itself after a reboot, so you don't have to babysit it.\n\n## What was built?\n\n- **Menu and automation**: an interactive menu (`Menu.ps1`) gives access to every function. After a reboot the script continues where it left off.\n- **Base configuration**: server name, IP addresses, gateway and DNS for Windows Server 2022 and Windows 10, driven by an XML file.\n- **Active Directory**: install a domain controller and create OUs, users and security groups from CSV. Detects whether a domain already exists.\n- **Folders, shares and permissions**: create the folder structure, set up network shares and grant NTFS and share permissions to the right groups.\n\n## Script structure\n\nOne entry script and two modules, keeping functions reusable and easy to follow.\n\n- **`Menu.ps1`**: shows all options and calls the right function from a module. After a reboot it restarts through a RunOnce registry key.\n- **`algemeen.psm1`**: base configuration of a Windows device (server name, network) and the installation log.\n- **`domainsettings.psm1`**: everything Active Directory: domain controller, OUs, users, groups, folders, shares and permissions.\n\nEverything the script does ends up in a log file:\n\n```powershell\n# Every change is logged with date and time\nWrite-Log \"[$(Get-Date -Format 'dd/MM/yyyy HH:mm')] Server name set: SERVER01\"\n```\n\n## Configuration files\n\nAll settings live in external files, so the script itself never needs editing for a new environment.\n\n| File | Contents |\n| --- | --- |\n| `instellingen.xml` | server name, domain name, IP and MAC addresses of the network adapters |\n| `users.csv` / `groups.csv` | domain users, security groups and their memberships |\n| `ou.txt` / `mappen.txt` | OU structure in Active Directory and folder structure on disk |\n| `rechten.csv` / `share.csv` | mapping between folders, shares and the groups that get permissions |\n\n## Try it yourself?\n\nDownload the documentation for the full assignment, or the ZIP with all scripts. Read the README first and only run the script on virtual machines."
+      },
+      "onSite": true,
+      "onCv": false,
+      "featured": false,
+      "ongoing": false,
+      "cvContext": {
+        "nl": "",
+        "en": ""
+      },
+      "cvSummary": {
+        "nl": "",
+        "en": ""
       }
     },
     {
@@ -205,6 +325,18 @@
       "body": {
         "nl": "## Over dit project\n\nSlimme toestellen zijn overal: je thermostaat, deurbel, beveiligingscamera, zelfs je koelkast. Ze communiceren allemaal draadloos, maar hoe veilig is die communicatie eigenlijk?\n\nAls Magnum Opus voor het vak Cybersecurity onderzocht ik de beveiligingsrisico's van draadloze IoT-communicatie: welke protocollen er gebruikt worden, waar de zwaktes zitten, hoe aanvallers die misbruiken en vooral hoe je je ertegen beschermt.\n\n## Wat werd onderzocht?\n\n- **Cryptografie**: hoe symmetrische en asymmetrische encryptie data beschermen, en wanneer zwakke sleutels of ontbrekende versleuteling alles blootleggen.\n- **Draadloze protocollen**: Bluetooth, Wi-Fi, Zigbee en Z-Wave, elk met een eigen beveiligingsmodel en aanvalsvlak.\n- **Elektromagnetische interferentie**: hoe EMI draadloze signalen verstoort, wat de bronnen zijn en welke technieken zoals frequency hopping dat tegengaan.\n- **Aanvalsvectoren**: man-in-the-middle, packet sniffing en replay-aanvallen, met echte praktijkvoorbeelden.\n\n## De protocollen\n\n### Bluetooth (2,4 GHz)\n\nOntworpen voor korte afstand en laag verbruik. Bluetooth beveiligt communicatie met AES-128 en frequency hopping: het springt 1.600 keer per seconde van kanaal, wat afluisteren sterk bemoeilijkt. Oudere versies blijven wel kwetsbaar voor aanvallen zoals Bluesnarfing en man-in-the-middle.\n\n### Wi-Fi (2,4 / 5 / 6 GHz)\n\nHet meest gebruikte protocol, ook in IoT. WPA2 met AES biedt sterke beveiliging, maar het KRACK-lek (2017) toonde dat ook WPA2 niet onfeilbaar is. Veel goedkope IoT-toestellen draaien nog op verouderde standaarden of zwakke standaardwachtwoorden.\n\n### Zigbee (2,4 GHz)\n\nPopulair in slimme verlichting en domotica. Zigbee bouwt een mesh-netwerk waarin elk toestel een knooppunt is, dus de uitval van één toestel legt het netwerk niet plat. Nadeel: het deelt de 2,4 GHz-band met Wi-Fi en Bluetooth, wat interferentie kan geven.\n\n### Z-Wave (868 / 908 MHz)\n\nZ-Wave mijdt bewust de drukke 2,4 GHz-band. Dat geeft minder interferentie, een beter bereik door muren en AES-128 bij elk toestel dat het netwerk binnenkomt. Keerzijde: toestellen zijn duurder en niet altijd regionaal compatibel.\n\n## Snelle vergelijking\n\n| Protocol | Frequentie | Verbruik | Mesh | Encryptie |\n| --- | --- | --- | --- | --- |\n| Bluetooth | 2,4 GHz | laag | nee | AES-128 |\n| Wi-Fi | 2,4 / 5 / 6 GHz | hoog | beperkt | WPA2/WPA3 |\n| Zigbee | 2,4 GHz | zeer laag | ja | AES-128 |\n| Z-Wave | 868 / 908 MHz | zeer laag | ja | AES-128 |\n\n## Het volledige document\n\nAlles hierboven is slechts het begin. Het volledige onderzoeksdocument gaat dieper in op elk protocol, met cryptografische schema's, concrete aanvalstechnieken en beveiligingsaanbevelingen, inclusief bronnen en praktijkvoorbeelden.",
         "en": "## About this project\n\nSmart devices are everywhere: your thermostat, doorbell, security camera, even your fridge. They all communicate wirelessly, but how secure is that communication really?\n\nAs my Magnum Opus for the Cybersecurity course I researched the security risks of wireless IoT communication: which protocols are used, where the weaknesses are, how attackers abuse them and, above all, how to protect against them.\n\n## What was researched?\n\n- **Cryptography**: how symmetric and asymmetric encryption protect data, and when weak keys or missing encryption expose everything.\n- **Wireless protocols**: Bluetooth, Wi-Fi, Zigbee and Z-Wave, each with its own security model and attack surface.\n- **Electromagnetic interference**: how EMI disrupts wireless signals, where it comes from and how techniques like frequency hopping counter it.\n- **Attack vectors**: man-in-the-middle, packet sniffing and replay attacks, with real-world examples.\n\n## The protocols\n\n### Bluetooth (2.4 GHz)\n\nDesigned for short range and low power. Bluetooth secures communication with AES-128 and frequency hopping: it switches channel 1,600 times per second, which makes eavesdropping much harder. Older versions remain vulnerable to attacks such as Bluesnarfing and man-in-the-middle.\n\n### Wi-Fi (2.4 / 5 / 6 GHz)\n\nThe most widely used protocol, in IoT too. WPA2 with AES offers strong security, but the KRACK vulnerability (2017) showed that even WPA2 is not infallible. Many cheap IoT devices still run outdated standards or weak default passwords.\n\n### Zigbee (2.4 GHz)\n\nPopular in smart lighting and home automation. Zigbee builds a mesh network in which every device is a node, so one failing device doesn't bring the network down. Downside: it shares the 2.4 GHz band with Wi-Fi and Bluetooth, which can cause interference.\n\n### Z-Wave (868 / 908 MHz)\n\nZ-Wave deliberately avoids the crowded 2.4 GHz band. That means less interference, better range through walls and AES-128 for every device that joins the network. Downside: devices are more expensive and not always compatible across regions.\n\n## Quick comparison\n\n| Protocol | Frequency | Power use | Mesh | Encryption |\n| --- | --- | --- | --- | --- |\n| Bluetooth | 2.4 GHz | low | no | AES-128 |\n| Wi-Fi | 2.4 / 5 / 6 GHz | high | limited | WPA2/WPA3 |\n| Zigbee | 2.4 GHz | very low | yes | AES-128 |\n| Z-Wave | 868 / 908 MHz | very low | yes | AES-128 |\n\n## The full paper\n\nEverything above is just the start. The full research paper goes deeper into each protocol, with cryptographic schemes, concrete attack techniques and security recommendations, including sources and real-world examples."
+      },
+      "onSite": true,
+      "onCv": false,
+      "featured": false,
+      "ongoing": false,
+      "cvContext": {
+        "nl": "",
+        "en": ""
+      },
+      "cvSummary": {
+        "nl": "",
+        "en": ""
       }
     }
   ]

@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "role": {
+        "nl": "First-line support",
+        "en": "First-line support"
+      },
+      "org": "IXT",
+      "type": "internship",
+      "start": "2025-01",
+      "end": "2025-08",
+      "period": {
+        "nl": "jan 2025 – zomer 2025",
+        "en": "Jan 2025 – summer 2025"
+      },
+      "note": {
+        "nl": "Stage (werkplekleren): jan–mei 2025 · Voltijdse studentenjob: enkel tijdens de zomer van 2025",
+        "en": "Work placement: Jan–May 2025 · Full-time student job: summer 2025 only"
+      },
+      "bullets": [
+        {
+          "nl": "First-line support voor klanten",
+          "en": "First-line support for customers"
+        },
+        {
+          "nl": "Werkplekken en pc's on-site geïnstalleerd en uitgerold bij klanten",
+          "en": "Installed and deployed workstations on site at customer locations"
+        },
+        {
+          "nl": "Meegewerkt aan volledige layer 2-switchmigraties",
+          "en": "Took part in complete layer 2 switch migrations"
+        },
+        {
+          "nl": "Na de stage teruggevraagd voor een voltijdse studentenjob tijdens de zomer",
+          "en": "Asked back for a full-time summer student job after the placement"
+        }
+      ],
+      "onSite": true,
+      "onCv": true
+    }
+  ]
+}
