@@ -2,7 +2,7 @@
 # Every save is a commit to the repo; the host rebuilds the site from it.
 backend:
   name: github
-  repo: Xandropalomo03/portfolio-website_netlify
+  repo: Xandropalomo03/portfolio
   branch: main
 
 media_folder: public/assets/images
