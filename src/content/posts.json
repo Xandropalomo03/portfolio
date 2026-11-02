@@ -1,3 +1,23 @@
 {
-  "items": []
+  "items": [
+    {
+      "slug": "test",
+      "date": "2026-11-02",
+      "tags": [
+        "test"
+      ],
+      "title": {
+        "nl": "test",
+        "en": "test"
+      },
+      "summary": {
+        "nl": "test blog",
+        "en": "test blog"
+      },
+      "body": {
+        "nl": "dit is een test blog",
+        "en": "this is a test blog"
+      }
+    }
+  ]
 }
