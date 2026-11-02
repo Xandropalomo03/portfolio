@@ -9,6 +9,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const data = JSON.parse(readFileSync(join(here, 'cv-data.json'), 'utf8'));
+// Certificates live with the website content so the CMS can edit them.
+const certs = JSON.parse(readFileSync(join(here, '..', 'src', 'content', 'certificates.json'), 'utf8')).items;
 const out = join(here, 'out');
 mkdirSync(out, { recursive: true });
 
@@ -29,7 +31,7 @@ const render = (lang, phone) => {
 <section><h2>${L.experience}</h2>${data.experience.map((e) => `<div class="item"><div class="row"><b>${t(e.role)} – ${esc(e.org)}</b><span class="date">${t(e.period)}</span></div><div class="sub">${t(e.note)}</div><ul>${e.bullets[lang].map((b) => `<li>${esc(b)}</li>`).join('')}</ul></div>`).join('')}</section>
 <section><h2>${L.projects}</h2>${data.projects.map((p) => `<div class="item"><div class="row"><b>${t(p.name)}${p.ongoing ? `<span class="tag">${L.ongoing}</span>` : ''}</b><span class="date">${esc(p.period)}</span></div><div class="sub">${t(p.sub)}</div><p>${t(p.text)}</p></div>`).join('')}</section>
 <section class="page2"><h2>${L.skills}</h2><dl class="skills">${data.skills.map((s) => `<dt>${t(s.cat)}<small>${t(s.level)}</small></dt><dd>${t(s.items)}</dd>`).join('')}</dl></section>
-<section class="certs"><h2>${L.certs}</h2>${data.certs.map((x) => `<div class="row"><span>${t(x.name)}</span><span class="date">${esc(x.date)}</span></div>`).join('')}</section>
+<section class="certs"><h2>${L.certs}</h2>${certs.map((x) => `<div class="row"><span>${t(x.name)}</span><span class="date">${esc(x.date)}</span></div>`).join('')}</section>
 <section><h2>${L.education}</h2>${data.education.map((e) => `<div class="item"><div class="row"><b>${t(e.what)}</b><span class="date">${esc(lang === 'en' && e.periodEn ? e.periodEn : e.period)}</span></div><div class="sub">${esc(e.school)}</div></div>`).join('')}</section>
 <section><h2>${L.languages}</h2><p>${t(data.languages)}</p></section>
 <section><h2>${L.interests}</h2><p>${t(data.interests)}</p></section>

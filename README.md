@@ -12,7 +12,8 @@ Angular 22, volledig statisch geprerenderd (NL + EN). Draait op elke statische h
 
 | Wat | Waar |
 | --- | --- |
-| Cv, skills, certificaten, opleiding | `cv/cv-data.json` (voedt zowel de pdf als de website) |
+| Cv, skills, ervaring, opleiding | `cv/cv-data.json` (voedt zowel de pdf als de website) |
+| Certificaten | `src/content/certificates.json` of via `/admin` (voedt ook de pdf) |
 | Projecten | `src/content/projects.json` of via `/admin` |
 | Blogposts | `src/content/posts.json` of via `/admin` |
 | Teksten van de interface | `src/app/i18n.ts` |
@@ -38,5 +39,7 @@ Het publieke adres staat in `src/content/site.json`. Pas het daar aan zodra je e
 Elke push naar `main` (ook een opslag via het CMS) bouwt de site opnieuw. `public/_redirects` stuurt `/` naar `/nl`, `public/_headers` zet basis-security-headers, en de `postbuild`-stap maakt een `404.html` die onbekende URL's naar de homepage brengt. Een eigen domein koppel je later via **Custom domains** in hetzelfde project.
 
 ## CMS
+
+Pas je cv-gegevens of certificaten aan? Draai daarna lokaal `npm run cv` en push de nieuwe pdf's: Cloudflare kan zelf geen pdf's maken.
 
 `/admin` laadt Sveltia CMS. Log in met een GitHub personal access token (repo-rechten). Elke opslag is een commit op `main`, waarna de host de site opnieuw bouwt.

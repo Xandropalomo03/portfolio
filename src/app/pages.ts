@@ -1,7 +1,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, Directive, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { cv, Lang, MdPipe, posts, projects, seo, tr, TrPipe } from './content';
+import { certs, cv, Lang, MdPipe, posts, projects, seo, tr, TrPipe } from './content';
 import { ui, WEB3FORMS_KEY } from './i18n';
 
 const cvPdf = (lang: Lang) => `/cv/Xandro-Palomo-Fernandez-CV-${lang.toUpperCase()}.pdf`;
@@ -12,6 +12,7 @@ abstract class Page {
   readonly lang = input.required<Lang>();
   protected readonly t = computed(() => ui[this.lang()]);
   protected readonly cv = cv;
+  protected readonly certs = certs;
 }
 
 @Component({
@@ -95,7 +96,7 @@ abstract class Page {
     <section>
       <h2>{{ t().certificates }}</h2>
       <ul class="list">
-        @for (c of cv.certs.slice(0, 4); track $index) {
+        @for (c of certs.slice(0, 4); track $index) {
           <li><span>{{ c.name | tr: lang() }}</span><span class="muted">{{ c.date }}</span></li>
         }
       </ul>
@@ -115,7 +116,7 @@ abstract class Page {
 export class Home extends Page {
   protected readonly featured = projects.slice(0, 3);
   protected readonly projectCount = projects.length;
-  protected readonly sophos = cv.certs.filter((c) => tr(c.name, 'en').startsWith('Sophos')).length;
+  protected readonly sophos = certs.filter((c) => tr(c.name, 'en').startsWith('Sophos')).length;
   protected readonly pdf = computed(() => cvPdf(this.lang()));
   constructor() {
     super();
@@ -249,7 +250,7 @@ export class PostPage extends Page {
     <h1>{{ t().certificates }}</h1>
     <p class="lead">{{ t().certsIntro }}</p>
     <ul class="list">
-      @for (c of cv.certs; track $index) {
+      @for (c of certs; track $index) {
         <li><span>{{ c.name | tr: lang() }}</span><span class="muted">{{ c.date }}</span></li>
       }
     </ul>

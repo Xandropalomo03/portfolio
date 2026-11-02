@@ -64,3 +64,14 @@ collections:
               - { name: title, label: Titel, <<: *text }
               - { name: summary, label: Samenvatting, <<: *text }
               - { name: body, label: Inhoud, <<: *markdown }
+      - name: certificates
+        label: Certificaten
+        file: src/content/certificates.json
+        fields:
+          - name: items
+            label: Certificaten (nieuwste eerst; de 4 bovenste staan op de homepage)
+            widget: list
+            summary: '{{fields.date}} {{fields.name.nl}}'
+            fields:
+              - { name: name, label: Naam, <<: *text }
+              - { name: date, label: Datum (MM/JJJJ), widget: string, pattern: ['^\d{2}/\d{4}$', 'bv. 05/2025'] }

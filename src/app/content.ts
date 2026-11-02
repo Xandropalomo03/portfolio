@@ -4,6 +4,7 @@ import { marked } from 'marked';
 import cvData from '../../cv/cv-data.json';
 import projectsFile from '../content/projects.json';
 import postsFile from '../content/posts.json';
+import certsFile from '../content/certificates.json';
 import site from '../content/site.json';
 
 export const SITE_URL = site.url;
@@ -35,6 +36,7 @@ export interface Post {
 
 export const cv = cvData;
 export const projects: Project[] = projectsFile.items;
+export const certs: { name: Text; date: string }[] = certsFile.items;
 export const posts: Post[] = (postsFile.items as Post[]).sort((a, b) => b.date.localeCompare(a.date));
 
 export const tr = (v: Text | undefined, lang: Lang): string => (v && typeof v === 'object' ? v[lang] : (v ?? ''));

@@ -1,0 +1,60 @@
+{
+  "items": [
+    {
+      "name": {
+        "nl": "Sophos Firewall v21.0 Certified Technician (S80)",
+        "en": "Sophos Firewall v21.0 Certified Technician (S80)"
+      },
+      "date": "05/2025"
+    },
+    {
+      "name": {
+        "nl": "Sophos Detection and Response Certified Engineer v5.5 (ET12)",
+        "en": "Sophos Detection and Response Certified Engineer v5.5 (ET12)"
+      },
+      "date": "04/2025"
+    },
+    {
+      "name": {
+        "nl": "Sophos Firewall Certified Engineer v21.0 (ET80)",
+        "en": "Sophos Firewall Certified Engineer v21.0 (ET80)"
+      },
+      "date": "03/2025"
+    },
+    {
+      "name": {
+        "nl": "Sophos Central Endpoint Protection Certified Engineer v5.0 (ET15)",
+        "en": "Sophos Central Endpoint Protection Certified Engineer v5.0 (ET15)"
+      },
+      "date": "03/2025"
+    },
+    {
+      "name": {
+        "nl": "ANTTEC: Frequentieregelaars",
+        "en": "ANTTEC: Frequency drives"
+      },
+      "date": "04/2022"
+    },
+    {
+      "name": {
+        "nl": "ANTTEC: Elektropneumatica – vacuüm",
+        "en": "ANTTEC: Electro-pneumatics – vacuum"
+      },
+      "date": "11/2021"
+    },
+    {
+      "name": {
+        "nl": "ANTTEC: Siemens S7-1200 PLC onderhoud en foutzoeken",
+        "en": "ANTTEC: Siemens S7-1200 PLC maintenance and troubleshooting"
+      },
+      "date": "11/2021"
+    },
+    {
+      "name": {
+        "nl": "VCA Basisveiligheid (geldig tot 2031)",
+        "en": "VCA Basic Safety (valid until 2031)"
+      },
+      "date": "06/2021"
+    }
+  ]
+}
