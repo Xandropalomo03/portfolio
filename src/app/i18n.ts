@@ -80,4 +80,4 @@ export const ui = {
 };
 
 /** Web3Forms access key (public by design). Leave empty to hide the contact form. */
-export const WEB3FORMS_KEY = '';
+export const WEB3FORMS_KEY = 'd0941532-5b5d-47e7-93eb-921e19f91a45';

@@ -324,6 +324,8 @@ export class CvPage extends Page {
     @if (key) {
       <form class="form" method="POST" action="https://api.web3forms.com/submit">
         <input type="hidden" name="access_key" [value]="key" />
+        <input type="hidden" name="subject" value="Nieuw bericht via je portfolio" />
+        <input type="hidden" name="from_name" value="Portfolio" />
         <input type="checkbox" name="botcheck" class="hp" tabindex="-1" aria-hidden="true" />
         <label>{{ t().name }}<input name="name" required autocomplete="name" /></label>
         <label>{{ t().email }}<input name="email" type="email" required autocomplete="email" /></label>
