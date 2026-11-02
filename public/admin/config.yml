@@ -69,6 +69,7 @@ collections:
           - name: about
             label: Over mij (alinea's op de homepage)
             widget: list
+            required: false
             fields: [{ name: nl, label: Nederlands, widget: text }, { name: en, label: English, widget: text }]
           - { name: photo, label: Foto, widget: image }
           - name: contact
@@ -83,6 +84,7 @@ collections:
           - name: languages
             label: Talen
             widget: list
+            required: false
             summary: '{{fields.name.nl}} ({{fields.level.nl}})'
             fields:
               - { name: name, label: Taal, <<: *text }
@@ -90,6 +92,7 @@ collections:
           - name: interests
             label: Interesses
             widget: list
+            required: false
             summary: '{{fields.nl}}'
             fields: [{ name: nl, label: Nederlands, widget: string }, { name: en, label: English, widget: string }]
 
@@ -100,6 +103,7 @@ collections:
           - name: items
             label: Werkervaring (wordt automatisch gesorteerd, nieuwste eerst)
             widget: list
+            required: false
             summary: '{{fields.start}} {{fields.org}}'
             fields:
               - { name: role, label: Functie, <<: *text }
@@ -121,6 +125,7 @@ collections:
               - name: bullets
                 label: Taken en resultaten
                 widget: list
+                required: false
                 summary: '{{fields.nl}}'
                 fields: [{ name: nl, label: Nederlands, widget: string }, { name: en, label: English, widget: string }]
               - *on_site
@@ -133,6 +138,7 @@ collections:
           - name: items
             label: Opleidingen (wordt automatisch gesorteerd, nieuwste eerst)
             widget: list
+            required: false
             summary: '{{fields.start}} {{fields.school}}'
             fields:
               - { name: what, label: Opleiding, <<: *text }
@@ -149,6 +155,7 @@ collections:
           - name: items
             label: Categorieën (volgorde = volgorde op site en cv)
             widget: list
+            required: false
             summary: '{{fields.cat.nl}} ({{fields.level.nl}})'
             fields:
               - { name: cat, label: Categorie, <<: *text }
@@ -164,6 +171,7 @@ collections:
           - name: items
             label: Certificaten (wordt automatisch gesorteerd, nieuwste eerst)
             widget: list
+            required: false
             summary: '{{fields.date}} {{fields.name.nl}}'
             fields:
               - { name: name, label: Naam, <<: *text }
@@ -183,6 +191,7 @@ collections:
           - name: items
             label: Projecten (volgorde = volgorde op site en cv)
             widget: list
+            required: false
             summary: '{{fields.slug}}'
             fields:
               - { name: slug, label: Slug (url), widget: string, pattern: ['^[a-z0-9-]+$', 'kleine letters, cijfers en -'] }
@@ -215,11 +224,12 @@ collections:
           - name: items
             label: Posts
             widget: list
+            required: false
             summary: '{{fields.date}} {{fields.slug}}'
             fields:
               - { name: slug, label: Slug (url), widget: string, pattern: ['^[a-z0-9-]+$', 'kleine letters, cijfers en -'] }
               - { name: date, label: Datum, widget: datetime, time_format: false, date_format: YYYY-MM-DD, format: YYYY-MM-DD }
-              - { name: tags, label: Tags, widget: list }
+              - { name: tags, label: Tags, widget: list, required: false }
               - { name: title, label: Titel, <<: *text }
               - { name: summary, label: Samenvatting, <<: *text }
               - { name: body, label: Inhoud, <<: *markdown }
