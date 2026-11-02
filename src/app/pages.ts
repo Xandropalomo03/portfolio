@@ -23,7 +23,7 @@ abstract class Page {
   imports: [RouterLink, TrPipe],
   template: `
     <section class="hero">
-      <img src="/assets/images/me.png" alt="{{ profile.name }}" width="140" height="140" />
+      <img src="/assets/images/me.jpg" alt="{{ profile.name }}" width="140" height="140" fetchpriority="high" />
       <div>
         <h1>{{ profile.name }}</h1>
         <p class="lead">{{ profile.title | tr: lang() }}</p>
@@ -172,7 +172,7 @@ export class Projects extends Page {
           }
         </ng-template>
         <ng-container [ngTemplateOutlet]="resources" />
-        @if (p.image) {<img class="cover" [src]="p.image" alt="" />}
+        @if (p.image) {<img class="cover" [src]="p.image" alt="" fetchpriority="high" />}
         <div class="prose" [innerHTML]="p.body | tr: lang() | md"></div>
         <ul class="tags">@for (tag of p.tags; track tag) {<li>{{ tag }}</li>}</ul>
         <div class="end"><ng-container [ngTemplateOutlet]="resources" /></div>

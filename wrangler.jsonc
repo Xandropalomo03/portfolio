@@ -5,6 +5,8 @@
   "compatibility_date": "2026-10-01",
   "assets": {
     "directory": "./dist/portfolio/browser",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    // Serve /nl/index.html at /nl (matches Angular links, canonical URLs and the sitemap) instead of redirecting to /nl/.
+    "html_handling": "drop-trailing-slash"
   }
 }
