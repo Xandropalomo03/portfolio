@@ -1,0 +1,37 @@
+# Portfolio Xandro Palomo Fernandez
+
+Angular 22, volledig statisch geprerenderd (NL + EN). Draait op elke statische host (GitHub Pages, Cloudflare Pages, Netlify, eigen server).
+
+## Commando's
+
+- `npm start`: dev-server op http://localhost:4200
+- `npm run build`: statische site in `dist/portfolio/browser`
+- `npm run cv`: cv-pdf's opnieuw bouwen (via Edge/Chrome)
+
+## Content aanpassen
+
+| Wat | Waar |
+| --- | --- |
+| Cv, skills, certificaten, opleiding | `cv/cv-data.json` (voedt zowel de pdf als de website) |
+| Projecten | `src/content/projects.json` of via `/admin` |
+| Blogposts | `src/content/posts.json` of via `/admin` |
+| Teksten van de interface | `src/app/i18n.ts` |
+| Contactformulier | zet een Web3Forms-key in `WEB3FORMS_KEY` (`src/app/i18n.ts`) |
+
+Je gsm-nummer staat in `cv/private.json` (niet in git). Het komt alleen in de privé-pdf's in `cv/`; de pdf's in `public/cv/` (website) bevatten het niet.
+
+## Hosting (Cloudflare Pages)
+
+1. Cloudflare-dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git** → kies deze repo.
+2. Build-instellingen:
+   - Framework preset: *None*
+   - Build command: `npm run build`
+   - Build output directory: `dist/portfolio/browser`
+   - Production branch: `main`
+3. Node-versie komt uit `.node-version` (24).
+
+Elke push naar `main` (ook een opslag via het CMS) bouwt de site opnieuw. `public/_redirects` stuurt `/` naar `/nl`, `public/_headers` zet basis-security-headers, en de `postbuild`-stap maakt een `404.html` die onbekende URL's naar de homepage brengt. Een eigen domein koppel je later via **Custom domains** in hetzelfde project.
+
+## CMS
+
+`/admin` laadt Sveltia CMS. Log in met een GitHub personal access token (repo-rechten). Elke opslag is een commit op `main`, waarna de host de site opnieuw bouwt.

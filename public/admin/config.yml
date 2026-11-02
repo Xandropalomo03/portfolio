@@ -1,0 +1,66 @@
+# Sveltia CMS: open /admin on the live site and sign in with a GitHub personal access token.
+# Every save is a commit to the repo; the host rebuilds the site from it.
+backend:
+  name: github
+  repo: Xandropalomo03/portfolio-website_netlify
+  branch: main
+
+media_folder: public/assets/images
+public_folder: /assets/images
+
+_text: &text
+  widget: object
+  fields:
+    - { name: nl, label: Nederlands, widget: string }
+    - { name: en, label: English, widget: string }
+
+_markdown: &markdown
+  widget: object
+  fields:
+    - { name: nl, label: Nederlands, widget: markdown }
+    - { name: en, label: English, widget: markdown }
+
+collections:
+  - name: content
+    label: Content
+    files:
+      - name: projects
+        label: Projecten
+        file: src/content/projects.json
+        fields:
+          - name: items
+            label: Projecten
+            widget: list
+            summary: '{{fields.slug}}'
+            fields:
+              - { name: slug, label: Slug (url), widget: string, pattern: ['^[a-z0-9-]+$', 'kleine letters, cijfers en -'] }
+              - { name: year, label: Jaar, widget: string, required: false }
+              - { name: context, label: Context (school/vak/type), <<: *text }
+              - { name: tags, label: Tags, widget: list }
+              - { name: image, label: Afbeelding, widget: image, required: false }
+              - { name: github, label: GitHub-link, widget: string, required: false }
+              - name: downloads
+                label: Downloads
+                widget: list
+                required: false
+                fields:
+                  - { name: label, label: Knoptekst, <<: *text }
+                  - { name: url, label: Bestand, widget: file, media_folder: /public/assets/documents, public_folder: /assets/documents }
+              - { name: title, label: Titel, <<: *text }
+              - { name: summary, label: Samenvatting, <<: *text }
+              - { name: body, label: Inhoud, <<: *markdown }
+      - name: posts
+        label: Blog
+        file: src/content/posts.json
+        fields:
+          - name: items
+            label: Posts
+            widget: list
+            summary: '{{fields.date}} {{fields.slug}}'
+            fields:
+              - { name: slug, label: Slug (url), widget: string, pattern: ['^[a-z0-9-]+$', 'kleine letters, cijfers en -'] }
+              - { name: date, label: Datum, widget: datetime, time_format: false, date_format: YYYY-MM-DD, format: YYYY-MM-DD }
+              - { name: tags, label: Tags, widget: list }
+              - { name: title, label: Titel, <<: *text }
+              - { name: summary, label: Samenvatting, <<: *text }
+              - { name: body, label: Inhoud, <<: *markdown }

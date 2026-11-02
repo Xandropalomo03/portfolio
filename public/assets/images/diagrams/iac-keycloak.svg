@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="system-ui, 'Segoe UI', sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">IaC Keycloak setup</title>
+  <desc id="d">An external Ansible control node bootstraps a pfSense-protected LAN through a temporary port forward, then manages Keycloak, PostgreSQL and a DNS/Tailscale subnet router over a Tailscale tunnel.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f5f6b"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c2410c"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b6570"/></marker>
+  </defs>
+  <rect width="960" height="540" rx="14" fill="#f7f9fa"/>
+  <text x="30" y="42" font-size="18" font-weight="700" fill="#1c2126">Infrastructure as Code: Keycloak</text>
+  <text x="30" y="64" font-size="13" fill="#5b6570">Ansible · pfSense · Tailscale · AlmaLinux 9</text>
+
+  <!-- LAN zone -->
+  <rect x="320" y="180" width="610" height="335" rx="12" fill="#eef3f5" stroke="#c9d1d6" stroke-dasharray="6 5"/>
+  <text x="910" y="505" font-size="13" font-weight="600" fill="#5b6570" text-anchor="end">Internal LAN · 192.168.1.0/24</text>
+
+  <!-- pfSense -->
+  <rect x="430" y="50" width="250" height="80" rx="10" fill="#fff" stroke="#c9d1d6"/>
+  <text x="555" y="83" font-size="15" font-weight="700" fill="#1c2126" text-anchor="middle">pfSense 2.7</text>
+  <text x="555" y="105" font-size="13" fill="#5b6570" text-anchor="middle">firewall · NAT · 192.168.1.1</text>
+  <line x1="640" y1="130" x2="640" y2="180" stroke="#5b6570" stroke-width="2"/>
+
+  <!-- Control node -->
+  <rect x="30" y="240" width="210" height="100" rx="10" fill="#fff" stroke="#1f5f6b" stroke-width="2"/>
+  <text x="135" y="276" font-size="15" font-weight="700" fill="#1c2126" text-anchor="middle">Control node</text>
+  <text x="135" y="298" font-size="13" fill="#5b6570" text-anchor="middle">Ubuntu 24.04 · Ansible</text>
+  <text x="135" y="318" font-size="13" fill="#5b6570" text-anchor="middle">outside the network</text>
+
+  <!-- 1: bootstrap port forward -->
+  <path d="M135 240V95H428" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#o)"/>
+  <path d="M480 130V228" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#o)"/>
+  <text x="150" y="122" font-size="13" font-weight="600" fill="#c2410c">① Bootstrap: temporary SSH</text>
+  <text x="150" y="140" font-size="12" fill="#c2410c">WAN:2222 → .13:22, removed afterwards</text>
+
+  <!-- 2: tailscale -->
+  <line x1="240" y1="290" x2="348" y2="290" stroke="#1f5f6b" stroke-width="3" marker-end="url(#a)"/>
+  <text x="294" y="278" font-size="13" font-weight="600" fill="#1f5f6b" text-anchor="middle">② Tailscale</text>
+  <text x="294" y="312" font-size="12" fill="#1f5f6b" text-anchor="middle">WireGuard</text>
+
+  <!-- DNS / Tailscale router -->
+  <rect x="350" y="230" width="210" height="100" rx="10" fill="#fff" stroke="#c9d1d6"/>
+  <text x="455" y="264" font-size="15" font-weight="700" fill="#1c2126" text-anchor="middle">DNS + Tailscale</text>
+  <text x="455" y="286" font-size="13" fill="#5b6570" text-anchor="middle">subnet router · .13</text>
+  <text x="455" y="306" font-size="12" fill="#5b6570" text-anchor="middle">routes 192.168.1.0/24</text>
+
+  <!-- Keycloak -->
+  <rect x="650" y="230" width="250" height="100" rx="10" fill="#fff" stroke="#c9d1d6"/>
+  <text x="775" y="264" font-size="15" font-weight="700" fill="#1c2126" text-anchor="middle">Keycloak 26 · .11</text>
+  <text x="775" y="286" font-size="13" fill="#5b6570" text-anchor="middle">IAM · Java 21 · systemd</text>
+  <text x="775" y="306" font-size="12" fill="#5b6570" text-anchor="middle">8080 web · 9000 health</text>
+
+  <!-- PostgreSQL -->
+  <rect x="650" y="400" width="250" height="90" rx="10" fill="#fff" stroke="#c9d1d6"/>
+  <text x="775" y="438" font-size="15" font-weight="700" fill="#1c2126" text-anchor="middle">PostgreSQL · .12</text>
+  <text x="775" y="460" font-size="13" fill="#5b6570" text-anchor="middle">Keycloak database</text>
+
+  <!-- Ansible over SSH through the tunnel -->
+  <line x1="560" y1="270" x2="648" y2="270" stroke="#1f5f6b" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M560 305C610 305 600 445 648 445" fill="none" stroke="#1f5f6b" stroke-width="2" marker-end="url(#a)"/>
+  <text x="604" y="260" font-size="12" fill="#1f5f6b" text-anchor="middle">SSH</text>
+  <line x1="775" y1="330" x2="775" y2="398" stroke="#5b6570" stroke-width="2" marker-end="url(#g)"/>
+  <text x="785" y="369" font-size="12" fill="#5b6570">5432/TCP</text>
+
+  <!-- Baseline note -->
+  <rect x="350" y="400" width="210" height="90" rx="10" fill="#fff" stroke="#c9d1d6"/>
+  <text x="455" y="428" font-size="13" font-weight="700" fill="#1c2126" text-anchor="middle">On every server</text>
+  <text x="455" y="450" font-size="12" fill="#5b6570" text-anchor="middle">Linux baseline: SELinux,</text>
+  <text x="455" y="468" font-size="12" fill="#5b6570" text-anchor="middle">firewall, time sync · Vault</text>
+</svg>
