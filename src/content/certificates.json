@@ -8,7 +8,8 @@
       "issuer": "Sophos",
       "date": "2025-05",
       "onSite": true,
-      "onCv": true
+      "onCv": true,
+      "file": "/assets/documents/certificates/sophos-firewall-technician-s80.pdf"
     },
     {
       "name": {
@@ -18,7 +19,8 @@
       "issuer": "Sophos",
       "date": "2025-04",
       "onSite": true,
-      "onCv": true
+      "onCv": true,
+      "file": "/assets/documents/certificates/sophos-detection-response-engineer-et12.pdf"
     },
     {
       "name": {
@@ -28,7 +30,8 @@
       "issuer": "Sophos",
       "date": "2025-03",
       "onSite": true,
-      "onCv": true
+      "onCv": true,
+      "file": "/assets/documents/certificates/sophos-firewall-engineer-et80.pdf"
     },
     {
       "name": {
@@ -38,7 +41,8 @@
       "issuer": "Sophos",
       "date": "2025-03",
       "onSite": true,
-      "onCv": true
+      "onCv": true,
+      "file": "/assets/documents/certificates/sophos-central-endpoint-engineer-et15.pdf"
     },
     {
       "name": {
@@ -48,7 +52,8 @@
       "issuer": "ANTTEC",
       "date": "2022-04",
       "onSite": true,
-      "onCv": true
+      "onCv": true,
+      "file": ""
     },
     {
       "name": {
@@ -58,7 +63,8 @@
       "issuer": "ANTTEC",
       "date": "2021-11",
       "onSite": true,
-      "onCv": true
+      "onCv": true,
+      "file": ""
     },
     {
       "name": {
@@ -68,7 +74,8 @@
       "issuer": "ANTTEC",
       "date": "2021-11",
       "onSite": true,
-      "onCv": true
+      "onCv": true,
+      "file": ""
     },
     {
       "name": {
@@ -78,7 +85,8 @@
       "issuer": "Constructiv",
       "date": "2021-06",
       "onSite": true,
-      "onCv": true
+      "onCv": true,
+      "file": ""
     }
   ]
 }

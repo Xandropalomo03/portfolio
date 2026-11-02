@@ -254,7 +254,12 @@ export class PostPage extends Page {
     <p class="lead">{{ t().certsIntro }}</p>
     <ul class="list">
       @for (c of certs; track $index) {
-        <li><span>{{ c.name | tr: lang() }}</span><span class="muted">{{ c.date }}</span></li>
+        <li>
+          <span>{{ c.name | tr: lang() }}</span>
+          <span class="muted">
+            @if (c.file) {<a [href]="c.file" target="_blank" rel="noopener">{{ t().viewCert }}</a> · }{{ c.date }}
+          </span>
+        </li>
       }
     </ul>
   `,

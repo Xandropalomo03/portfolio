@@ -169,6 +169,7 @@ collections:
               - { name: name, label: Naam, <<: *text }
               - { name: issuer, label: Uitgever (bv. Sophos), widget: string }
               - { name: date, label: Datum (JJJJ-MM), widget: string, pattern: *month }
+              - { name: file, label: Certificaat-pdf (optioneel; geen documenten met geboortedatum), widget: file, required: false, media_folder: /public/assets/documents/certificates, public_folder: /assets/documents/certificates }
               - *on_site
               - *on_cv
 
