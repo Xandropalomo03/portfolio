@@ -20,15 +20,18 @@ Angular 22, volledig statisch geprerenderd (NL + EN). Draait op elke statische h
 
 Je gsm-nummer staat in `cv/private.json` (niet in git). Het komt alleen in de privé-pdf's in `cv/`; de pdf's in `public/cv/` (website) bevatten het niet.
 
-## Hosting (Cloudflare Pages)
+## Hosting (Cloudflare Workers)
 
-1. Cloudflare-dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git** → kies deze repo.
-2. Build-instellingen:
-   - Framework preset: *None*
-   - Build command: `npm run build`
-   - Build output directory: `dist/portfolio/browser`
-   - Production branch: `main`
-3. Node-versie komt uit `.node-version` (24).
+Het project draait als Cloudflare Worker met static assets; `wrangler.jsonc` wijst naar de build-map.
+
+Build-instellingen in Cloudflare (**Settings → Build**):
+
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+- Root directory: leeg (de root van de repo)
+- Production branch: `main`
+
+Node-versie komt uit `.node-version` (24).
 
 Elke push naar `main` (ook een opslag via het CMS) bouwt de site opnieuw. `public/_redirects` stuurt `/` naar `/nl`, `public/_headers` zet basis-security-headers, en de `postbuild`-stap maakt een `404.html` die onbekende URL's naar de homepage brengt. Een eigen domein koppel je later via **Custom domains** in hetzelfde project.
 
