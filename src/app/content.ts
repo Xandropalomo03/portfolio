@@ -1,9 +1,12 @@
 import { effect, inject, Pipe, PipeTransform } from '@angular/core';
-import { Title } from '@angular/platform-browser';
+import { Meta, Title } from '@angular/platform-browser';
 import { marked } from 'marked';
 import cvData from '../../cv/cv-data.json';
 import projectsFile from '../content/projects.json';
 import postsFile from '../content/posts.json';
+import site from '../content/site.json';
+
+export const SITE_URL = site.url;
 
 export type Lang = 'nl' | 'en';
 export const LANGS: Lang[] = ['nl', 'en'];
@@ -50,8 +53,20 @@ export class MdPipe implements PipeTransform {
   }
 }
 
-/** Keeps the document title in sync with a page's (language-dependent) title. */
-export function pageTitle(fn: () => string) {
+/** Keeps title, description and Open Graph tags in sync with a page's (language-dependent) content. */
+export function seo(page: () => { title: string; description: string; image?: string }) {
   const title = inject(Title);
-  effect(() => title.setTitle(fn() ? `${fn()} · ${cv.name}` : cv.name));
+  const meta = inject(Meta);
+  effect(() => {
+    const p = page();
+    const full = p.title ? `${p.title} · ${cv.name}` : cv.name;
+    // Social previews don't render SVG, so fall back to the profile photo.
+    const image = SITE_URL + (p.image && !p.image.endsWith('.svg') ? p.image : '/assets/images/me.png');
+    title.setTitle(full);
+    meta.updateTag({ name: 'description', content: p.description });
+    meta.updateTag({ property: 'og:title', content: full });
+    meta.updateTag({ property: 'og:description', content: p.description });
+    meta.updateTag({ property: 'og:image', content: encodeURI(image) });
+    meta.updateTag({ property: 'og:type', content: 'website' });
+  });
 }

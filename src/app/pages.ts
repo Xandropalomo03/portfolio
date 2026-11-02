@@ -1,7 +1,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, Directive, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { cv, Lang, MdPipe, pageTitle, posts, projects, tr, TrPipe } from './content';
+import { cv, Lang, MdPipe, posts, projects, seo, tr, TrPipe } from './content';
 import { ui, WEB3FORMS_KEY } from './i18n';
 
 const cvPdf = (lang: Lang) => `/cv/Xandro-Palomo-Fernandez-CV-${lang.toUpperCase()}.pdf`;
@@ -119,7 +119,7 @@ export class Home extends Page {
   protected readonly pdf = computed(() => cvPdf(this.lang()));
   constructor() {
     super();
-    pageTitle(() => '');
+    seo(() => ({ title: '', description: this.t().metaHome }));
   }
 }
 
@@ -145,7 +145,7 @@ export class Projects extends Page {
   protected readonly projects = projects;
   constructor() {
     super();
-    pageTitle(() => this.t().projects);
+    seo(() => ({ title: this.t().projects, description: this.t().projectsIntro }));
   }
 }
 
@@ -184,7 +184,11 @@ export class ProjectPage extends Page {
   protected readonly encode = encodeURI;
   constructor() {
     super();
-    pageTitle(() => tr(this.project()?.title, this.lang()));
+    seo(() => ({
+      title: tr(this.project()?.title, this.lang()),
+      description: tr(this.project()?.summary, this.lang()),
+      image: this.project()?.image,
+    }));
   }
 }
 
@@ -209,7 +213,7 @@ export class Blog extends Page {
   protected readonly posts = posts;
   constructor() {
     super();
-    pageTitle(() => this.t().blog);
+    seo(() => ({ title: this.t().blog, description: this.t().blogIntro }));
   }
 }
 
@@ -234,7 +238,7 @@ export class PostPage extends Page {
   protected readonly post = computed(() => posts.find((p) => p.slug === this.slug()));
   constructor() {
     super();
-    pageTitle(() => tr(this.post()?.title, this.lang()));
+    seo(() => ({ title: tr(this.post()?.title, this.lang()), description: tr(this.post()?.summary, this.lang()) }));
   }
 }
 
@@ -254,7 +258,7 @@ export class PostPage extends Page {
 export class Certificates extends Page {
   constructor() {
     super();
-    pageTitle(() => this.t().certificates);
+    seo(() => ({ title: this.t().certificates, description: this.t().certsIntro }));
   }
 }
 
@@ -296,7 +300,7 @@ export class CvPage extends Page {
   protected readonly pdf = cvPdf;
   constructor() {
     super();
-    pageTitle(() => this.t().cv);
+    seo(() => ({ title: this.t().cv, description: this.t().metaCv }));
   }
 }
 
@@ -326,6 +330,6 @@ export class Contact extends Page {
   protected readonly key = WEB3FORMS_KEY;
   constructor() {
     super();
-    pageTitle(() => this.t().contact);
+    seo(() => ({ title: this.t().contact, description: this.t().contactIntro }));
   }
 }

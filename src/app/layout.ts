@@ -2,7 +2,7 @@ import { Component, computed, DOCUMENT, effect, inject, input } from '@angular/c
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
-import { cv, Lang } from './content';
+import { cv, Lang, LANGS, SITE_URL } from './content';
 import { ui } from './i18n';
 
 @Component({
@@ -57,6 +57,26 @@ export class Layout {
 
   constructor() {
     effect(() => (this.doc.documentElement.lang = this.lang()));
+    // Canonical + hreflang alternates so search engines pair the NL and EN version of each page.
+    effect(() => {
+      const path = this.url().split(/[?#]/)[0].replace(/\/$/, '');
+      const rest = path.replace(/^\/(nl|en)/, '');
+      this.setLink('canonical', SITE_URL + path);
+      for (const lang of LANGS) this.setLink('alternate', `${SITE_URL}/${lang}${rest}`, lang);
+      this.setLink('alternate', `${SITE_URL}/nl${rest}`, 'x-default');
+    });
+  }
+
+  private setLink(rel: string, href: string, hreflang?: string) {
+    const selector = `link[rel="${rel}"]` + (hreflang ? `[hreflang="${hreflang}"]` : '');
+    let link = this.doc.head.querySelector<HTMLLinkElement>(selector);
+    if (!link) {
+      link = this.doc.createElement('link');
+      link.rel = rel;
+      if (hreflang) link.hreflang = hreflang;
+      this.doc.head.appendChild(link);
+    }
+    link.href = href;
   }
 
   protected toggleTheme() {

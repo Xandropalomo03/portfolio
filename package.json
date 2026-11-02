@@ -8,7 +8,7 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "cv": "node cv/build.mjs",
-    "postbuild": "node -e \"require('fs').copyFileSync('dist/portfolio/browser/index.csr.html','dist/portfolio/browser/404.html')\""
+    "postbuild": "node scripts/postbuild.mjs"
   },
   "private": true,
   "packageManager": "npm@11.19.0",

@@ -1,6 +1,8 @@
 export const ui = {
   nl: {
     home: 'Home',
+    metaHome: 'Portfolio en cv van Xandro Palomo Fernandez, student Cybersecurity & Cloud: netwerken, security, automatisatie en systeembeheer.',
+    metaCv: 'Cv van Xandro Palomo Fernandez: werkervaring, opleiding, vaardigheden en certificaten. Download als pdf in het Nederlands of Engels.',
     projects: 'Projecten',
     blog: 'Blog',
     certificates: 'Certificaten',
@@ -44,6 +46,8 @@ export const ui = {
   },
   en: {
     home: 'Home',
+    metaHome: 'Portfolio and CV of Xandro Palomo Fernandez, Cybersecurity & Cloud student: networking, security, automation and system administration.',
+    metaCv: 'CV of Xandro Palomo Fernandez: experience, education, skills and certifications. Download as PDF in Dutch or English.',
     projects: 'Projects',
     blog: 'Blog',
     certificates: 'Certifications',
