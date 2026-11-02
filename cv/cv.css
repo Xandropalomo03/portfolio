@@ -1,9 +1,14 @@
 @page { size: A4; margin: 16mm 17mm; }
 
+/* Bundled font so the PDF looks the same locally (Windows) and in GitHub Actions (Linux). */
+@font-face { font-family: "Inter"; font-weight: 400; font-display: block; src: url("../node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-display: block; src: url("../node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 700; font-display: block; src: url("../node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2") format("woff2"); }
+
 :root { --ink: #1c2126; --muted: #5b6570; --accent: #1f5f6b; --line: #d9dee2; }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font: 9.6pt/1.45 "Segoe UI", Calibri, Arial, sans-serif; color: var(--ink); background: #fff; }
+body { font: 9.2pt/1.45 "Inter", sans-serif; color: var(--ink); background: #fff; }
 
 header { display: flex; gap: 18px; align-items: center; padding-bottom: 12px; border-bottom: 2px solid var(--accent); }
 header img { width: 82px; height: 82px; border-radius: 50%; object-fit: cover; }

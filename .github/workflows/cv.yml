@@ -1,0 +1,45 @@
+# Rebuilds the public CV PDFs whenever CV data or certificates change (also after a CMS save)
+# and commits them back to main; that push then triggers the normal Cloudflare deploy.
+name: CV-pdf's
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'cv/**'
+      - 'src/content/certificates.json'
+      - 'public/assets/images/me.png'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cv-pdf
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - run: npm ci
+
+      # No cv/private.json in CI, so only the public variant (without phone number) is committed.
+      - run: npm run cv
+
+      - name: Commit updated PDFs
+        run: |
+          git add public/cv
+          if git diff --cached --quiet; then echo "PDFs unchanged"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "CV-pdf's automatisch bijgewerkt"
+          git pull --rebase origin main
+          git push

@@ -40,6 +40,6 @@ Elke push naar `main` (ook een opslag via het CMS) bouwt de site opnieuw. `publi
 
 ## CMS
 
-Pas je cv-gegevens of certificaten aan? Draai daarna lokaal `npm run cv` en push de nieuwe pdf's: Cloudflare kan zelf geen pdf's maken.
+Pas je cv-gegevens of certificaten aan (ook via het CMS)? Dan maakt de GitHub Action `.github/workflows/cv.yml` de publieke cv-pdf's opnieuw en commit ze; Cloudflare deployt daarna vanzelf. De privé-pdf's met gsm-nummer maak je lokaal met `npm run cv`. Het script faalt als de cv geen 2 pagina's meer is.
 
 `/admin` laadt Sveltia CMS. Log in met een GitHub personal access token (repo-rechten). Elke opslag is een commit op `main`, waarna de host de site opnieuw bouwt.

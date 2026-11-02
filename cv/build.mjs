@@ -38,8 +38,14 @@ const render = (lang, phone) => {
 </body></html>`;
 };
 
-const browser = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe'].find(existsSync);
-if (!browser) throw new Error('Edge or Chrome not found');
+const browser = [
+  process.env.CHROME_PATH,
+  'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+  'C:/Program Files/Google/Chrome/Application/chrome.exe',
+  '/usr/bin/google-chrome',
+  '/usr/bin/chromium',
+].find((p) => p && existsSync(p));
+if (!browser) throw new Error('Edge or Chrome not found (set CHROME_PATH)');
 
 const publicDir = join(here, '..', 'public', 'cv');
 mkdirSync(publicDir, { recursive: true });
@@ -51,8 +57,10 @@ for (const [variant, dir, tel] of [['private', here, phone], ['public', publicDi
     if (variant === 'public' && phone && markup.includes(phone)) throw new Error('phone number leaked into public CV');
     writeFileSync(html, markup);
     const pdf = join(dir, `Xandro-Palomo-Fernandez-CV-${lang.toUpperCase()}.pdf`);
-    execFileSync(browser, ['--headless', '--disable-gpu', '--no-pdf-header-footer', `--print-to-pdf=${pdf}`, pathToFileURL(html).href], { stdio: 'ignore' });
+    // virtual-time-budget gives the bundled font time to load before printing.
+    execFileSync(browser, ['--headless', '--disable-gpu', '--no-sandbox', '--no-pdf-header-footer', '--virtual-time-budget=5000', `--print-to-pdf=${pdf}`, pathToFileURL(html).href], { stdio: 'ignore' });
     const pages = (readFileSync(pdf, 'latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
     console.log(`${variant} ${lang}: ${pdf} (${pages} pages)`);
+    if (pages !== 2) throw new Error(`CV must be exactly 2 pages, ${variant} ${lang} has ${pages}`);
   }
 }
