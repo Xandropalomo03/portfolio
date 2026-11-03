@@ -20,6 +20,7 @@ import { ui } from './i18n';
         <div class="tools">
           <a class="lang" [routerLink]="otherUrl()" [attr.hreflang]="otherLang()">{{ otherLang().toUpperCase() }}</a>
           <button type="button" class="theme" (click)="toggleTheme()" [attr.aria-label]="t().theme" [title]="t().theme">◐</button>
+          <a class="btn primary" [routerLink]="['/', lang(), 'contact']" routerLinkActive="active">{{ t().contact }}</a>
         </div>
       </div>
     </header>
@@ -37,7 +38,7 @@ import { ui } from './i18n';
 export class Layout {
   readonly lang = input.required<Lang>();
   protected readonly t = computed(() => ui[this.lang()]);
-  protected readonly nav = ['projects', 'blog', 'certificates', 'cv', 'contact'] as const;
+  protected readonly nav = ['projects', 'blog', 'certificates', 'cv'] as const;
   protected readonly name = profile.name;
   protected readonly contact = profile.contact;
   protected readonly year = new Date().getFullYear();

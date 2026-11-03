@@ -23,15 +23,27 @@ abstract class Page {
   imports: [RouterLink, TrPipe],
   template: `
     <section class="hero">
-      <img src="/assets/images/me.jpg" alt="{{ profile.name }}" width="140" height="140" fetchpriority="high" />
+      <div class="mesh" aria-hidden="true"></div>
       <div>
-        <h1>{{ profile.name }}</h1>
-        <p class="lead">{{ profile.title | tr: lang() }}</p>
+        <img class="hero-photo" src="/assets/images/me.jpg" alt="{{ profile.name }}" width="64" height="64" fetchpriority="high" />
+        <span class="eyebrow">{{ profile.title | tr: lang() }}</span>
+        <h1>{{ t().heroTitle }}</h1>
+        <p class="lead">{{ t().heroLead.replace('{name}', profile.name) }}</p>
         <div class="actions">
-          <a class="btn primary" [routerLink]="['/', lang(), 'projects']">{{ t().viewProjects }}</a>
+          <a class="btn primary" [routerLink]="['/', lang(), 'projects']">{{ t().viewProjects }} →</a>
           <a class="btn" [href]="pdf()" download>{{ t().downloadCv }}</a>
         </div>
       </div>
+      <!-- Decorative: a trimmed Ansible run from the IaC project. -->
+      <div class="console" aria-hidden="true" ngPreserveWhitespaces><div class="dots"><i></i><i></i><i></i></div><span class="c"># ansible-playbook playbooks/totaal.yml</span>
+<span class="k">TASK</span> [pfsense_portforward] ....... <span class="s">ok</span>
+<span class="k">TASK</span> [tailscale : subnet router] . <span class="s">changed</span>
+<span class="k">TASK</span> [postgresql : database] ..... <span class="s">ok</span>
+<span class="k">TASK</span> [keycloak : realm] .......... <span class="s">ok</span>
+
+<span class="c">PLAY RECAP</span>
+keycloak   <span class="s">ok=52</span>  changed=0  failed=0
+database   <span class="s">ok=42</span>  changed=0  failed=0</div>
     </section>
 
     <ul class="stats">
@@ -40,10 +52,9 @@ abstract class Page {
       <li><strong>{{ stats.since }}</strong><span>{{ t().statSince }}</span></li>
     </ul>
 
-    <section>
-      <h2>{{ t().about }}</h2>
-      <h3 class="section-title">{{ profile.aboutTitle | tr: lang() }}</h3>
-      <div class="prose">@for (p of profile.about; track $index) {<p>{{ p | tr: lang() }}</p>}</div>
+    <section class="about">
+      <h2>{{ profile.aboutTitle | tr: lang() }}</h2>
+      <div>@for (p of profile.about; track $index) {<p>{{ p | tr: lang() }}</p>}</div>
     </section>
 
     <section>
@@ -62,9 +73,10 @@ abstract class Page {
       <div class="cards">
         @for (p of featured; track p.slug) {
           <a class="card" [routerLink]="['/', lang(), 'projects', p.slug]">
+            @if (p.image) {<img [src]="p.image" alt="" loading="lazy" />}
             <h3>{{ p.title | tr: lang() }}</h3>
             <p>{{ p.summary | tr: lang() }}</p>
-            <ul class="tags">@for (tag of p.tags; track tag) {<li>{{ tag }}</li>}</ul>
+            <ul class="tags">@for (tag of p.tags.slice(0, 4); track tag) {<li>{{ tag }}</li>}</ul>
           </a>
         }
       </div>
@@ -88,9 +100,8 @@ abstract class Page {
       <ol class="timeline">
         @for (e of education; track $index) {
           <li>
-            <span class="muted">{{ e.period | tr: lang() }}</span>
-            <strong>{{ e.what | tr: lang() }}</strong>
-            <span class="muted">{{ e.school }}</span>
+            <time>{{ e.period | tr: lang() }}</time>
+            <div><strong>{{ e.what | tr: lang() }}</strong><span class="muted">{{ e.school }}</span></div>
           </li>
         }
       </ol>
@@ -107,8 +118,10 @@ abstract class Page {
     </section>
 
     <section class="cta">
-      <h3>{{ t().ctaTitle }}</h3>
-      <p class="muted">{{ t().contactIntro }}</p>
+      <div>
+        <h3>{{ t().ctaTitle }}</h3>
+        <p class="muted">{{ t().contactIntro }}</p>
+      </div>
       <div class="actions">
         <a class="btn primary" [routerLink]="['/', lang(), 'contact']">{{ t().contact }}</a>
         <a class="btn" [href]="'https://' + profile.contact.linkedin" rel="noopener" target="_blank">LinkedIn ↗</a>
@@ -137,7 +150,7 @@ export class Home extends Page {
       @for (p of projects; track p.slug) {
         <a class="card" [routerLink]="['/', lang(), 'projects', p.slug]">
           @if (p.image) {<img [src]="p.image" alt="" loading="lazy" />}
-          <h3>{{ p.title | tr: lang() }}</h3>
+          <h2>{{ p.title | tr: lang() }}</h2>
           <p>{{ p.summary | tr: lang() }}</p>
           <ul class="tags">@for (tag of p.tags; track tag) {<li>{{ tag }}</li>}</ul>
         </a>
