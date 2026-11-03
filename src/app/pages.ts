@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, computed, Directive, input } from '@angular/core';
+import { Component, computed, Directive, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { certs, education, experience, Lang, MdPipe, posts, profile, projects, seo, skills, stats, tr, TrPipe } from './content';
 import { ui, WEB3FORMS_KEY } from './i18n';
@@ -72,7 +72,7 @@ database   <span class="s">ok=42</span>  changed=0  failed=0</div>
       <div class="cards">
         @for (p of featured; track p.slug) {
           <a class="card" [routerLink]="['/', lang(), 'projects', p.slug]">
-            @if (p.image) {<img [src]="p.image" alt="" loading="lazy" />}
+            @if (p.image) {<img [src]="p.image" alt="" width="1600" height="900" loading="lazy" />}
             <h3>{{ p.title | tr: lang() }}</h3>
             <p>{{ p.summary | tr: lang() }}</p>
             <ul class="tags">@for (tag of p.tags.slice(0, 4); track tag) {<li>{{ tag }}</li>}</ul>
@@ -110,7 +110,7 @@ database   <span class="s">ok=42</span>  changed=0  failed=0</div>
       <h2>{{ t().certificates }}</h2>
       <ul class="list">
         @for (c of certs.slice(0, 4); track $index) {
-          <li><span>{{ c.name | tr: lang() }}</span><span class="muted">{{ c.date }}</span></li>
+          <li><span>{{ c.name | tr: lang() }}</span><span class="muted">{{ c.date | tr: lang() }}</span></li>
         }
       </ul>
       <p><a [routerLink]="['/', lang(), 'certificates']">{{ t().allCerts }} →</a></p>
@@ -148,7 +148,7 @@ export class Home extends Page {
     <div class="cards">
       @for (p of projects; track p.slug) {
         <a class="card" [routerLink]="['/', lang(), 'projects', p.slug]">
-          @if (p.image) {<img [src]="p.image" alt="" loading="lazy" />}
+          @if (p.image) {<img [src]="p.image" alt="" width="1600" height="900" loading="lazy" />}
           <h2>{{ p.title | tr: lang() }}</h2>
           <p>{{ p.summary | tr: lang() }}</p>
           <ul class="tags">@for (tag of p.tags; track tag) {<li>{{ tag }}</li>}</ul>
@@ -184,7 +184,7 @@ export class Projects extends Page {
           }
         </ng-template>
         <ng-container [ngTemplateOutlet]="resources" />
-        @if (p.image) {<img class="cover" [src]="p.image" alt="" fetchpriority="high" />}
+        @if (p.image) {<img class="cover" [src]="p.image" alt="" width="1600" height="900" fetchpriority="high" />}
         <div class="prose" [innerHTML]="p.body | tr: lang() | md"></div>
         <ul class="tags">@for (tag of p.tags; track tag) {<li>{{ tag }}</li>}</ul>
         <div class="end"><ng-container [ngTemplateOutlet]="resources" /></div>
@@ -216,7 +216,7 @@ export class ProjectPage extends Page {
     <p class="lead">{{ t().blogIntro }}</p>
     @for (p of posts; track p.slug) {
       <a class="post-row" [routerLink]="['/', lang(), 'blog', p.slug]">
-        <time>{{ p.date }}</time>
+        <time [attr.datetime]="p.date">{{ p.dateText | tr: lang() }}</time>
         <h3>{{ p.title | tr: lang() }}</h3>
         <p>{{ p.summary | tr: lang() }}</p>
       </a>
@@ -241,7 +241,7 @@ export class Blog extends Page {
     @if (post(); as p) {
       <article>
         <h1>{{ p.title | tr: lang() }}</h1>
-        <p class="muted"><time>{{ p.date }}</time></p>
+        <p class="muted"><time [attr.datetime]="p.date">{{ p.dateText | tr: lang() }}</time></p>
         <div class="prose" [innerHTML]="p.body | tr: lang() | md"></div>
       </article>
     } @else {
@@ -269,7 +269,7 @@ export class PostPage extends Page {
         <li>
           <span>{{ c.name | tr: lang() }}</span>
           <span class="muted">
-            @if (c.file) {<a [href]="c.file" target="_blank" rel="noopener">{{ t().viewCert }}</a> · }{{ c.date }}
+            @if (c.file) {<a [href]="c.file" target="_blank" rel="noopener">{{ t().viewCert }}</a> · }{{ c.date | tr: lang() }}
           </span>
         </li>
       }
@@ -330,6 +330,8 @@ export class CvPage extends Page {
 
 @Component({
   selector: 'app-contact',
+  // Back button after submitting restores this page from cache: unlock the form again.
+  host: { '(window:pageshow)': 'sending.set(false)' },
   template: `
     <h1>{{ t().contact }}</h1>
     <p class="lead">{{ t().contactIntro }}</p>
@@ -339,21 +341,23 @@ export class CvPage extends Page {
       <li><span>GitHub</span><a [href]="'https://' + profile.contact.github" rel="noopener" target="_blank">{{ profile.contact.github }}</a></li>
     </ul>
     @if (key) {
-      <form class="form" method="POST" action="https://api.web3forms.com/submit">
+      <!-- Native POST: the browser navigates to Web3Forms; sending() only blocks a double submit meanwhile. -->
+      <form class="form" method="POST" action="https://api.web3forms.com/submit" (submit)="sending.set(true)">
         <input type="hidden" name="access_key" [value]="key" />
         <input type="hidden" name="subject" value="Nieuw bericht via je portfolio" />
         <input type="hidden" name="from_name" value="Portfolio" />
         <input type="checkbox" name="botcheck" class="hp" tabindex="-1" aria-hidden="true" />
         <label>{{ t().name }}<input name="name" required autocomplete="name" /></label>
-        <label>{{ t().email }}<input name="email" type="email" required autocomplete="email" /></label>
-        <label>{{ t().message }}<textarea name="message" rows="6" required></textarea></label>
-        <button class="btn primary" type="submit">{{ t().send }}</button>
+        <label>{{ t().email }}<input name="email" type="email" required autocomplete="email" spellcheck="false" /></label>
+        <label>{{ t().message }}<textarea name="message" rows="6" required autocomplete="off"></textarea></label>
+        <button class="btn primary" type="submit" [disabled]="sending()" [attr.aria-busy]="sending()">{{ sending() ? t().sending : t().send }}</button>
       </form>
     }
   `,
 })
 export class Contact extends Page {
   protected readonly key = WEB3FORMS_KEY;
+  protected readonly sending = signal(false);
   constructor() {
     super();
     seo(() => ({ title: this.t().contact, description: this.t().contactIntro }));

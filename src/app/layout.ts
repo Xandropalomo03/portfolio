@@ -9,6 +9,7 @@ import { ui } from './i18n';
   selector: 'app-layout',
   imports: [RouterOutlet, RouterLink, RouterLinkActive],
   template: `
+    <a class="skip" href="#main" (click)="skipToMain($event)">{{ t().skip }}</a>
     <header class="site-header">
       <div class="wrap bar">
         <a class="brand" [routerLink]="['/', lang()]">Xandro P.F.</a>
@@ -24,7 +25,7 @@ import { ui } from './i18n';
         </div>
       </div>
     </header>
-    <main class="wrap"><router-outlet /></main>
+    <main id="main" class="wrap" tabindex="-1"><router-outlet /></main>
     <footer class="wrap site-footer">
       <span>© {{ year }} {{ name }}</span>
       <span>
@@ -80,10 +81,19 @@ export class Layout {
     link.href = href;
   }
 
+  /** Skip link: move focus to <main> without the router treating "#main" as a route. */
+  protected skipToMain(e: Event) {
+    e.preventDefault();
+    this.doc.getElementById('main')?.focus();
+  }
+
   protected toggleTheme() {
     const root = this.doc.documentElement;
     const current = root.dataset['theme'] ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     root.dataset['theme'] = current === 'dark' ? 'light' : 'dark';
+    // Keep the mobile address bar in step with the chosen theme, not only the system one.
+    const color = root.dataset['theme'] === 'dark' ? '#0b1226' : '#ffffff';
+    this.doc.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', color));
     try {
       localStorage.setItem('theme', root.dataset['theme']);
     } catch {}

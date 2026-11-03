@@ -40,6 +40,8 @@ export const ui = {
     email: 'E-mail',
     message: 'Bericht',
     send: 'Versturen',
+    sending: 'Versturen…',
+    skip: 'Naar de inhoud',
   },
   en: {
     home: 'Home',
@@ -82,6 +84,8 @@ export const ui = {
     email: 'Email',
     message: 'Message',
     send: 'Send',
+    sending: 'Sending…',
+    skip: 'Skip to content',
   },
 };
 

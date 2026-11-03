@@ -27,6 +27,7 @@ export interface Project {
 export interface Post {
   slug: string;
   date: string;
+  dateText: Text;
   tags: string[];
   title: Text;
   summary: Text;

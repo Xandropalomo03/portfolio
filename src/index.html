@@ -7,8 +7,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Portfolio en cv van Xandro Palomo Fernandez: cybersecurity, cloud, netwerken en systeembeheer." />
     <link rel="icon" type="image/png" href="assets/images/logo.png" />
-    <!-- Apply the saved theme before first paint to avoid a flash. -->
-    <script>try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b1226" media="(prefers-color-scheme: dark)" />
+    <!-- Apply the saved theme (and matching address-bar colour) before first paint to avoid a flash. -->
+    <script>try { var t = localStorage.getItem('theme'); if (t) { document.documentElement.dataset.theme = t; document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.content = t === 'dark' ? '#0b1226' : '#ffffff'; }); } } catch (e) {}</script>
   </head>
   <body>
     <app-root></app-root>

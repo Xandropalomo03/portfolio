@@ -4,10 +4,9 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const MONTHS = {
-  nl: ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'],
-  en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-};
+const LOCALE = { nl: 'nl-BE', en: 'en-GB' };
+const monthYear = (d, lang) =>
+  new Intl.DateTimeFormat(LOCALE[lang], { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${d}-01T00:00:00Z`));
 const NOW = { nl: 'nu', en: 'present' };
 const YEAR = /^\d{4}$/;
 const MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;
@@ -25,7 +24,7 @@ export function loadContent(root = '.') {
   };
 }
 
-const fmt = (d, lang) => (MONTH.test(d) ? `${MONTHS[lang][+d.slice(5) - 1]} ${d.slice(0, 4)}` : d);
+const fmt = (d, lang) => (MONTH.test(d) ? monthYear(d, lang) : d);
 
 /** "jan 2025 – mei 2025", "2023 – 2025", "2025 – nu"; a filled-in period text wins. */
 export function period(item, lang) {
@@ -106,5 +105,9 @@ export function visibleFor(c, flag) {
   };
 }
 
-/** Certificate date "2025-05" as shown to visitors: "05/2025". */
-export const certDate = (d) => `${d.slice(5)}/${d.slice(0, 4)}`;
+/** Certificate date "2025-05" as shown to visitors: "mei 2025" / "May 2025". */
+export const certDate = (d, lang) => monthYear(d, lang);
+
+/** Blog date "2026-11-02" as "2 nov 2026" / "2 Nov 2026". */
+export const dayDate = (d, lang) =>
+  new Intl.DateTimeFormat(LOCALE[lang], { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(`${d}T00:00:00Z`));

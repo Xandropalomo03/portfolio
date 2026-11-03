@@ -37,6 +37,15 @@
 :root[data-theme='dark'] { @include dark; }
 
 * { box-sizing: border-box; }
+// Anchors and Tab focus land below the sticky header instead of under it.
+html { scroll-padding-top: 5.5rem; }
+a, button { touch-action: manipulation; }
+.skip {
+  position: absolute; left: 1rem; top: -4rem; z-index: 10; padding: 0.6rem 1rem; border-radius: 9999px;
+  background: var(--primary); color: #fff; font-weight: 400;
+}
+.skip:focus { top: 0.75rem; text-decoration: none; }
+main:focus { outline: none; }
 body {
   margin: 0;
   background: var(--bg);

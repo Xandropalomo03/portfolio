@@ -38,7 +38,7 @@ const render = (lang, phone) => {
 ${section(L.experience, data.experience, data.experience.map((e) => `<div class="item"><div class="row"><b>${t(e.role)} – ${esc(e.org)}</b><span class="date">${esc(period(e, lang))}</span></div>${e.note?.[lang] ? `<div class="sub">${t(e.note)}</div>` : ''}<ul>${(e.bullets ?? []).map((b) => `<li>${t(b)}</li>`).join('')}</ul></div>`).join(''))}
 ${section(L.projects, data.projects, data.projects.map((x) => `<div class="item"><div class="row"><b>${t(x.title)}${x.ongoing ? `<span class="tag">${L.ongoing}</span>` : ''}</b><span class="date">${esc(x.year)}</span></div>${x.cvContext?.[lang] ? `<div class="sub">${t(x.cvContext)}</div>` : ''}<p>${t(x.cvSummary)}</p></div>`).join(''))}
 ${section(L.skills, data.skills, `<dl class="skills">${data.skills.map((s) => `<div><dt>${t(s.cat)}<small>${t(s.level)}</small></dt><dd>${t(s.items)}</dd></div>`).join('')}</dl>`)}
-${section(L.certs, data.certificates, `<div class="certs">${data.certificates.map((x) => `<div class="row"><span>${t(x.name)}</span><span class="date">${certDate(x.date)}</span></div>`).join('')}</div>`)}
+${section(L.certs, data.certificates, `<div class="certs">${data.certificates.map((x) => `<div class="row"><span>${t(x.name)}</span><span class="date">${certDate(x.date, lang)}</span></div>`).join('')}</div>`)}
 ${section(L.education, data.education, data.education.map((e) => `<div class="item"><div class="row"><b>${t(e.what)}</b><span class="date">${esc(period(e, lang))}</span></div><div class="sub">${esc(e.school)}</div></div>`).join(''))}
 ${section(L.languages, p.languages, `<p>${p.languages.map((l) => `${t(l.name)} (${t(l.level)})`).join(' · ')}</p>`)}
 ${section(L.interests, p.interests, `<p>${p.interests.map(t).join(' · ')}</p>`)}

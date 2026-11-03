@@ -1,6 +1,6 @@
 // Self-check for scripts/content.mjs and the real content. Run: npm run test:content
 import assert from 'node:assert/strict';
-import { certDate, loadContent, period, validate, visibleFor } from './content.mjs';
+import { certDate, dayDate, loadContent, period, validate, visibleFor } from './content.mjs';
 
 // Period text
 assert.equal(period({ start: '2025-01', end: '2025-05' }, 'nl'), 'jan 2025 – mei 2025');
@@ -8,7 +8,9 @@ assert.equal(period({ start: '2025-01', end: '' }, 'en'), 'Jan 2025 – present'
 assert.equal(period({ start: '2023', end: '2025' }, 'nl'), '2023 – 2025');
 assert.equal(period({ start: '2024', end: '2024' }, 'nl'), '2024');
 assert.equal(period({ start: '2025-01', end: '2025-08', period: { nl: 'jan 2025 – zomer 2025', en: 'x' } }, 'nl'), 'jan 2025 – zomer 2025');
-assert.equal(certDate('2025-05'), '05/2025');
+assert.equal(certDate('2025-05', 'nl'), 'mei 2025');
+assert.equal(certDate('2025-05', 'en'), 'May 2025');
+assert.equal(dayDate('2026-11-02', 'nl'), '2 nov 2026');
 
 // Validation catches the typical CMS mistakes
 const base = () => structuredClone(loadContent());
