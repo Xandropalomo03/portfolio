@@ -26,7 +26,6 @@ abstract class Page {
       <div class="mesh" aria-hidden="true"></div>
       <div>
         <img class="hero-photo" src="/assets/images/me.jpg" alt="{{ profile.name }}" width="64" height="64" fetchpriority="high" />
-        <span class="eyebrow">{{ profile.title | tr: lang() }}</span>
         <h1>{{ t().heroTitle }}</h1>
         <p class="lead">{{ t().heroLead.replace('{name}', profile.name) }}</p>
         <div class="actions">

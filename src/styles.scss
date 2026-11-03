@@ -45,7 +45,11 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
-a { color: var(--accent); text-decoration: none; }
+a { color: var(--accent); text-decoration: none; text-underline-offset: 0.18em; }
+::selection { background: var(--tag-bg); color: var(--ink); }
+input, textarea { caret-color: var(--accent); }
+p, li, dd { text-wrap: pretty; }
+h1, h2, h3 { text-wrap: balance; }
 a:hover { text-decoration: underline; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
 img { max-width: 100%; height: auto; }
@@ -53,7 +57,9 @@ strong, b, dt, th { font-weight: 500; }
 h1 { font-weight: 300; font-size: clamp(2.2rem, 5vw, 3.5rem); line-height: 1.05; letter-spacing: -0.025em; margin: 0 0 0.6rem; }
 h2 { font-weight: 300; font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.1; letter-spacing: -0.02em; margin: 4.5rem 0 1.2rem; }
 h3 { font-weight: 500; font-size: 1.1rem; letter-spacing: -0.01em; margin: 0 0 0.3rem; }
-.lead { font-size: 1.2rem; color: var(--ink-2); margin: 0 0 1.5rem; }
+.lead { font-size: 1.2rem; color: var(--ink-2); margin: 0 0 1.5rem; max-width: 60ch; }
+// Keep running text at a readable measure inside the wider 1040px layout.
+.entry > p, .entry > ul, .skills dd, .timeline div, .card > p, article > .muted { max-width: 70ch; }
 .muted { color: var(--muted); }
 
 .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
@@ -69,6 +75,7 @@ nav a.active { font-weight: 500; }
 .tools { display: flex; gap: 0.5rem; align-items: center; }
 .tools .btn { padding: 0.35rem 0.9rem; font-size: 0.9rem; }
 .lang, .theme {
+  display: inline-flex; align-items: center; justify-content: center;
   font: inherit; font-size: 0.85rem; color: var(--ink); background: none; cursor: pointer;
   border: 1px solid var(--line); border-radius: 9999px; padding: 0.3rem 0.7rem;
 }
@@ -78,6 +85,7 @@ nav a.active { font-weight: 500; }
   .tools { margin-left: auto; }
 }
 
+.site-footer a { display: inline-block; padding: 0.35rem 0; }
 .site-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; border-top: 1px solid var(--line); padding-top: 1.5rem; padding-bottom: 2rem; color: var(--muted); font-size: 0.9rem; }
 
 .hero { position: relative; display: grid; grid-template-columns: 1.25fr 1fr; gap: 3rem; align-items: center; padding: 2rem 0 1rem; }
@@ -95,7 +103,6 @@ nav a.active { font-weight: 500; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .mesh { opacity: 0.4; } }
 :root[data-theme='dark'] .mesh { opacity: 0.4; }
 .hero-photo { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; display: block; margin-bottom: 1.2rem; box-shadow: 0 0 0 3px var(--bg); }
-.eyebrow { display: inline-block; font-size: 0.78rem; font-weight: 400; color: var(--accent); background: var(--tag-bg); border-radius: 9999px; padding: 0.25rem 0.7rem; margin-bottom: 1rem; }
 .console {
   background: var(--navy); color: #dfe4ff; border-radius: 12px; padding: 1.2rem; font: 400 0.8rem/1.7 ui-monospace, Consolas, monospace; overflow-x: auto; white-space: pre;
   box-shadow: 0 30px 60px -20px rgba(0, 55, 112, 0.45), 0 18px 36px -18px rgba(0, 0, 0, 0.4);
@@ -145,9 +152,10 @@ nav a.active { font-weight: 500; }
 @media (max-width: 560px) { .cta { padding: 1.6rem; } }
 .end { margin-top: 2rem; }
 
-.prose { max-width: 68ch; }
+// 60ch of Inter's wide "0" lands at ~75 real characters per line.
+.prose { max-width: 60ch; }
 .prose img { border-radius: 8px; margin: 0.5rem 0; }
-.prose blockquote { margin: 0 0 1.5rem; padding: 0.8rem 1rem; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 6px 6px 0; }
+.prose blockquote { margin: 0 0 1.5rem; padding: 0.9rem 1.1rem; background: var(--tag-bg); color: var(--ink-2); border-radius: 10px; }
 .prose blockquote p { margin: 0; }
 .prose pre { background: var(--surface); padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: 0.85rem; }
 .prose pre code { background: none; padding: 0; }
