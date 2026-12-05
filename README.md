@@ -1,6 +1,6 @@
 # Portfolio Xandro Palomo Fernandez
 
-Angular 22, volledig statisch geprerenderd (NL + EN). Draait op elke statische host (GitHub Pages, Cloudflare Pages, Netlify, eigen server).
+Angular 22, volledig statisch geprerenderd (NL + EN). Draait op elke statische host (GitHub Pages, Cloudflare, eigen server).
 
 ## Commando's
 
