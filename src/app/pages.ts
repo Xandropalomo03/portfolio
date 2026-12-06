@@ -176,9 +176,10 @@ export class Projects extends Page {
         <p class="lead">{{ p.summary | tr: lang() }}</p>
         <p class="muted">{{ p.year }}{{ p.year ? ' · ' : '' }}{{ p.context | tr: lang() }}</p>
         <ng-template #resources>
-          @if (p.github || p.downloads.length) {
+          @if (p.writeup || p.github || p.downloads.length) {
             <div class="actions">
-              @if (p.github) {<a class="btn primary" [href]="p.github" rel="noopener" target="_blank">GitHub ↗</a>}
+              @if (p.writeup) {<a class="btn primary" [href]="writeupUrl()" rel="noopener" target="_blank">{{ t().writeupBtn }} ↗</a>}
+              @if (p.github) {<a class="btn" [class.primary]="!p.writeup" [href]="p.github" rel="noopener" target="_blank">GitHub ↗</a>}
               @for (d of p.downloads; track d.url) {<a class="btn" [href]="encode(d.url)" download>↓ {{ d.label | tr: lang() }}</a>}
             </div>
           }
@@ -187,7 +188,17 @@ export class Projects extends Page {
         @if (p.image) {<img class="cover" [src]="p.image" alt="" width="1600" height="900" fetchpriority="high" />}
         <div class="prose" [innerHTML]="p.body | tr: lang() | md"></div>
         <ul class="tags">@for (tag of p.tags; track tag) {<li>{{ tag }}</li>}</ul>
-        <div class="end"><ng-container [ngTemplateOutlet]="resources" /></div>
+        @if (p.writeup) {
+          <section class="cta">
+            <div>
+              <h2>{{ t().writeupTitle }}</h2>
+              <p class="muted">{{ (p.writeupCta | tr: lang()) || t().writeupText }}</p>
+            </div>
+            <div class="actions"><a class="btn primary" [href]="writeupUrl()" rel="noopener" target="_blank">{{ t().writeupBtn }} ↗</a></div>
+          </section>
+        } @else {
+          <div class="end"><ng-container [ngTemplateOutlet]="resources" /></div>
+        }
       </article>
     } @else {
       <p>{{ t().notFound }}</p>
@@ -197,6 +208,11 @@ export class Projects extends Page {
 export class ProjectPage extends Page {
   readonly slug = input.required<string>();
   protected readonly project = computed(() => projects.find((p) => p.slug === this.slug()));
+  /** Writeup sites keep Dutch at the root and English under en/. */
+  protected readonly writeupUrl = computed(() => {
+    const base = this.project()?.writeup ?? '';
+    return this.lang() === 'en' ? base.replace(/\/?$/, '/en/') : base;
+  });
   protected readonly encode = encodeURI;
   constructor() {
     super();

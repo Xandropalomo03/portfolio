@@ -34,6 +34,11 @@
       "cvSummary": {
         "nl": "Migratie van lokale RADIUS naar cloud-NAC: PacketFence en een Omada-controller achter pfSense, 802.1X/MAB bekabeld en draadloos met dynamische VLANs. Volgende fases: rollen via Entra ID-groepen, EAP-TLS met certificaten via Intune, en PacketFence in Azure via IPsec/RadSec. Volledig gedocumenteerd als MkDocs-site.",
         "en": "Migrating on-premises RADIUS to cloud NAC: PacketFence and an Omada controller behind pfSense, wired and wireless 802.1X/MAB with dynamic VLANs. Next phases: roles from Entra ID groups, EAP-TLS with certificates via Intune, and PacketFence in Azure over IPsec/RadSec. Fully documented as an MkDocs site."
+      },
+      "writeup": "",
+      "writeupCta": {
+        "nl": "",
+        "en": ""
       }
     },
     {
@@ -70,6 +75,11 @@
       "cvSummary": {
         "nl": "Desktoptool voor geautoriseerde security-audits van domeinen: 22 parallelle checks (DNS, SPF/DMARC/DKIM, TLS, security headers, CORS, poorten, subdomain takeover, WAF, gelekte secrets) met live resultaten en een klantklaar PDF-rapport. Python 3.12, FastAPI, Vue 3, plugin-architectuur, uitgebreide pytest-suite en CI met CodeQL en gitleaks.",
         "en": "Desktop tool for authorised domain security audits: 22 parallel checks (DNS, SPF/DMARC/DKIM, TLS, security headers, CORS, ports, subdomain takeover, WAF, leaked secrets) with live results and a client-ready PDF report. Python 3.12, FastAPI, Vue 3, plugin architecture, extensive pytest suite and CI with CodeQL and gitleaks."
+      },
+      "writeup": "",
+      "writeupCta": {
+        "nl": "",
+        "en": ""
       }
     },
     {
@@ -123,6 +133,11 @@
       "cvSummary": {
         "nl": "Volledig geautomatiseerde uitrol met Ansible van Keycloak met PostgreSQL op een aparte server, inclusief pfSense-bootstrap, Tailscale subnet routing en ACLs, dynamische inventory, Ansible Vault voor secrets en een Linux-baseline (SELinux, firewall, tijdsync).",
         "en": "Fully automated Ansible deployment of Keycloak with PostgreSQL on a separate server, including pfSense bootstrap, Tailscale subnet routing and ACLs, dynamic inventory, Ansible Vault for secrets and a Linux baseline (SELinux, firewall, time sync)."
+      },
+      "writeup": "",
+      "writeupCta": {
+        "nl": "",
+        "en": ""
       }
     },
     {
@@ -139,6 +154,7 @@
         "Flowintel",
         "MISP",
         "Active Directory",
+        "CIS Benchmarks",
         "SIEM",
         "Blue Team"
       ],
@@ -150,12 +166,12 @@
         "en": "SOC with Wazuh & Zeek"
       },
       "summary": {
-        "nl": "Teamproject Blue Team Security: een werkende SOC-opstelling met eigen detectieregels en netwerkmonitoring.",
-        "en": "Blue Team Security team project: a working SOC setup with custom detection rules and network monitoring."
+        "nl": "Een werkend Security Operations Center, met een team van vijf opgebouwd in een labo: van segmentatie en logstromen tot eigen detectieregels en herstelplannen.",
+        "en": "A working Security Operations Center, built in a lab by a team of five: from segmentation and log flows to custom detection rules and recovery plans."
       },
       "body": {
-        "nl": "## Over dit project\n\nMet een team van vijf bouwden we voor Blue Team Security een volledig werkend Security Operations Center voor een referentieorganisatie in de energie- en mobiliteitssector, opgebouwd volgens het CyberFundamentals Framework (CyFun) op niveau BASIC.\n\n## Architectuur\n\n![Opstelling van het SOC](/assets/images/diagrams/soc-wazuh-zeek.svg)\n\npfSense scheidt twee netwerken: een **officenetwerk** met Active Directory en een Windows 11-werkstation, en een **SOC-netwerk** met de Wazuh-server en een case-management-VM.\n\n## Logstromen\n\n- **Wazuh-agents** op de Windows-systemen sturen Event Logs, Sysmon- en audit-events door.\n- **Zeek** op pfSense monitort het officenetwerk passief. De JSON-logs (verbindingen, DNS, TLS, HTTP) gaan elke minuut via SCP met key-authenticatie naar de Wazuh-server.\n- **pfSense** stuurt zijn firewall-events via syslog naar Wazuh.\n\n## Detectie\n\nWazuh draait als all-in-one (manager, indexer en dashboard) op AlmaLinux. Onze eigen regels zijn opgebouwd in twee lagen: een basisregel voor het losse event en een correlatieregel die pas afgaat bij een drempel of patroon.\n\n- **Brute force**: 10 foutieve logins binnen 120 seconden\n- **Afwijkende logins**: gebruikers en admins die inloggen buiten hun verwachte tijdzone\n- **Netwerkdetecties** op de Zeek-logs\n- Eigen dashboards om de alerts op te volgen\n\n## Automatische opvolging\n\nBij een brute-force-alert start Wazuh een eigen Python-integratie die automatisch een case aanmaakt in **Flowintel** en de indicatoren bewaart in **MISP** (threat intelligence). Losse mislukte logins maken bewust geen case aan, enkel de correlatieregel.\n\n## Daarnaast\n\nRisicoanalyse, asset management met een open-source CMDB (Datagerry), OSINT- en dark-web-monitoring, incident response-plannen, een business continuity plan en disaster recovery-plannen voor ransomware en stroomuitval.\n\n## Geen documenten of bestanden\n\nDe documentatie, configuratiebestanden en detectieregels van dit project bevatten gevoelige informatie over de omgeving. Ook al blijft de beschrijving hierboven bewust algemeen, publiceer ik daarom geen bestanden bij dit project.",
-        "en": "## About this project\n\nIn a team of five we built a fully working Security Operations Center for Blue Team Security, for a reference organisation in the energy and mobility sector, following the CyberFundamentals Framework (CyFun) at BASIC level.\n\n## Architecture\n\n![SOC setup](/assets/images/diagrams/soc-wazuh-zeek.svg)\n\npfSense separates two networks: an **office network** with Active Directory and a Windows 11 workstation, and a **SOC network** with the Wazuh server and a case management VM.\n\n## Log flows\n\n- **Wazuh agents** on the Windows systems forward Event Logs, Sysmon and audit events.\n- **Zeek** on pfSense passively monitors the office network. Its JSON logs (connections, DNS, TLS, HTTP) are copied to the Wazuh server every minute over SCP with key authentication.\n- **pfSense** sends its firewall events to Wazuh over syslog.\n\n## Detection\n\nWazuh runs as an all-in-one deployment (manager, indexer and dashboard) on AlmaLinux. Our own rules have two layers: a base rule for the single event and a correlation rule that only fires on a threshold or pattern.\n\n- **Brute force**: 10 failed logins within 120 seconds\n- **Unusual logins**: users and admins signing in outside their expected time zone\n- **Network detections** on the Zeek logs\n- Custom dashboards to follow up on alerts\n\n## Automated follow-up\n\nOn a brute-force alert Wazuh runs our own Python integration that automatically opens a case in **Flowintel** and stores the indicators in **MISP** (threat intelligence). Single failed logins deliberately don't open a case, only the correlation rule does.\n\n## Also\n\nRisk analysis, asset management with an open-source CMDB (Datagerry), OSINT and dark web monitoring, incident response plans, a business continuity plan and disaster recovery plans for ransomware and power outages.\n\n## No documents or files\n\nThe documentation, configuration files and detection rules of this project contain sensitive information about the environment. Even though the description above is deliberately kept general, I therefore do not publish any files for this project."
+        "nl": "## Over dit project\n\nEen SOC bouwen is meer dan een SIEM installeren. Met een team van vijf bouwden we in een afgeschermd labo een volledig werkend Security Operations Center, ontworpen rond het dreigingsbeeld van een referentieorganisatie en het CyberFundamentals-framework (CyFun) op niveau BASIC.\n\n![Opstelling van het SOC](/assets/images/diagrams/soc-wazuh-zeek.svg)\n\n## Wat we bouwden\n\n- **Een gesegmenteerd netwerk:** pfSense scheidt een kantoorsegment met Active Directory van het SOC-segment.\n- **Zicht op alles:** Wazuh als SIEM voor de endpoints en Zeek voor het netwerkverkeer.\n- **Eigen detectieregels** in twee lagen, voor brute force, afwijkende aanmeldingen en verkeer dat de segmentatiegrens probeert over te steken.\n- **Automatische opvolging:** een alert opent zelf een case in Flowintel en bewaart de indicatoren in MISP.\n- **Een SOC dat zichzelf beschermt:** de SIEM-server gehard volgens de CIS Benchmarks, van 76% naar 90% compliance.\n- **Plannen voor als het misloopt:** incident response-plannen, een business continuity plan en twee disaster recovery-plannen.\n\n## Ruis of aanval?\n\nEén mislukte login is ruis, tien in twee minuten is een aanval. De echte uitdaging was dat verschil in regels gieten zonder de analisten te verdrinken in alerts. Hoe we dat aanpakten, welke correlaties werkten, en wat we leerden toen een deel van onze automatisering stilletjes faalde, lees je in de volledige writeup.\n\n## Geen bestanden\n\nDe configuratiebestanden en de originele documentatie bevatten gevoelige informatie over de omgeving. Daarom publiceer ik ze niet. De writeup beschrijft alles bewust geanonimiseerd.",
+        "en": "## About this project\n\nBuilding a SOC is more than installing a SIEM. In a team of five we built a fully working Security Operations Center in an isolated lab, designed around the threat picture of a reference organisation and the CyberFundamentals framework (CyFun) at BASIC level.\n\n![SOC setup](/assets/images/diagrams/soc-wazuh-zeek.svg)\n\n## What we built\n\n- **A segmented network:** pfSense separates an office segment with Active Directory from the SOC segment.\n- **Visibility everywhere:** Wazuh as SIEM for the endpoints and Zeek for network traffic.\n- **Custom detection rules** in two layers, for brute force, unusual sign-ins and traffic trying to cross the segmentation boundary.\n- **Automated follow-up:** an alert opens a case in Flowintel by itself and stores the indicators in MISP.\n- **A SOC that protects itself:** the SIEM server hardened against the CIS Benchmarks, from 76% to 90% compliance.\n- **Plans for when things go wrong:** incident response plans, a business continuity plan and two disaster recovery plans.\n\n## Noise or attack?\n\nOne failed login is noise, ten in two minutes is an attack. The real challenge was turning that difference into rules without drowning the analysts in alerts. How we approached it, which correlations worked, and what we learned when part of our automation failed silently, is in the full writeup.\n\n## No files\n\nThe configuration files and the original documentation contain sensitive information about the environment, so I do not publish them. The writeup describes everything in deliberately anonymised form."
       },
       "onSite": true,
       "onCv": true,
@@ -168,6 +184,11 @@
       "cvSummary": {
         "nl": "SOC opgezet met een Wazuh-server op AlmaLinux en agents op Windows, eigen detectieregels (brute force, logins buiten de verwachte tijdzone) en dashboards. Zeek op pfSense stuurt netwerklogs naar Wazuh. Aangevuld met incident response-, BCP- en DRP-plannen.",
         "en": "Built a SOC with a Wazuh server on AlmaLinux and Windows agents, custom detection rules (brute force, logins outside the expected time zone) and dashboards. Zeek on pfSense feeds network logs into Wazuh. Complemented with incident response, BCP and DRP plans."
+      },
+      "writeup": "https://xandropalomo03.github.io/blue-team-soc-writeup/",
+      "writeupCta": {
+        "nl": "De writeup neemt je stap voor stap mee door de architectuur, de logstroom, elke detectieregel en hoe ze op elkaar ingrijpen, de dashboards, de hardening van de SIEM-server en de herstelplannen. Met diagrammen en de lessen die ik eruit trok.",
+        "en": "The writeup walks you through the architecture, the log flow, every detection rule and how they build on each other, the dashboards, the hardening of the SIEM server and the recovery plans. With diagrams and the lessons I took from it."
       }
     },
     {
@@ -219,6 +240,11 @@
         "en": ""
       },
       "cvSummary": {
+        "nl": "",
+        "en": ""
+      },
+      "writeup": "",
+      "writeupCta": {
         "nl": "",
         "en": ""
       }
@@ -282,6 +308,11 @@
       "cvSummary": {
         "nl": "",
         "en": ""
+      },
+      "writeup": "",
+      "writeupCta": {
+        "nl": "",
+        "en": ""
       }
     },
     {
@@ -335,6 +366,11 @@
         "en": ""
       },
       "cvSummary": {
+        "nl": "",
+        "en": ""
+      },
+      "writeup": "",
+      "writeupCta": {
         "nl": "",
         "en": ""
       }

@@ -208,6 +208,8 @@ collections:
               - { name: tags, label: Tags, widget: list, required: false }
               - { name: image, label: Afbeelding, widget: image, required: false }
               - { name: github, label: GitHub-link, widget: string, required: false }
+              - { name: writeup, label: 'Writeup-site (URL, NL op de root, EN onder en/)', widget: string, required: false }
+              - { name: writeupCta, label: 'Writeup: lokkertekst onderaan (optioneel)', <<: *optional_long_text }
               - name: downloads
                 label: Downloads
                 widget: list

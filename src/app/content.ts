@@ -18,6 +18,9 @@ export interface Project {
   tags: string[];
   image: string;
   github: string;
+  /** Base URL of an external writeup site (Dutch at the root, English under en/). */
+  writeup: string;
+  writeupCta: Text;
   downloads: { label: Text; url: string }[];
   title: Text;
   summary: Text;

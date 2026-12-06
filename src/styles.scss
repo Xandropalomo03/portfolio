@@ -155,8 +155,8 @@ nav a.active { font-weight: 500; }
 @media (max-width: 560px) { .timeline li { grid-template-columns: 1fr; gap: 0.1rem; } }
 
 .cta { margin-top: 4.5rem; padding: 2.8rem; border-radius: 16px; background: var(--navy); color: #fff; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
-.cta h3 { font-weight: 300; font-size: clamp(1.5rem, 3vw, 2.1rem); letter-spacing: -0.02em; margin: 0 0 0.3rem; }
-.cta .muted { color: #c3c8ec; margin: 0; }
+.cta h2, .cta h3 { font-weight: 300; font-size: clamp(1.5rem, 3vw, 2.1rem); letter-spacing: -0.02em; margin: 0 0 0.3rem; }
+.cta .muted { color: #c3c8ec; margin: 0; max-width: 60ch; }
 .cta .btn:not(.primary) { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.35); }
 @media (max-width: 560px) { .cta { padding: 1.6rem; } }
 .end { margin-top: 2rem; }
