@@ -13,6 +13,7 @@ export type Text = string | { nl: string; en: string };
 
 export interface Project {
   slug: string;
+  category: 'security' | 'infra';
   year: string;
   context: Text;
   tags: string[];
@@ -43,7 +44,7 @@ export const education = content.education;
 export const skills = content.skills;
 export const certs = content.certificates;
 export const stats = content.stats;
-export const projects: Project[] = content.projects;
+export const projects = content.projects as Project[];
 export const posts: Post[] = (content.posts as Post[]).sort((a, b) => b.date.localeCompare(a.date));
 
 export const tr = (v: Text | undefined, lang: Lang): string => (v && typeof v === 'object' ? v[lang] : (v ?? ''));

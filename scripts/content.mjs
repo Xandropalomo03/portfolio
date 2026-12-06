@@ -82,6 +82,7 @@ export function validate(c) {
     text(x.title, `${where}: titel`);
     if (!/^[a-z0-9-]+$/.test(x.slug ?? '')) errors.push(`${where}: slug mag enkel kleine letters, cijfers en - bevatten`);
     if (slugs.has(x.slug)) errors.push(`${where}: slug bestaat al`);
+    if (!['security', 'infra'].includes(x.category)) errors.push(`${where}: sectie moet 'security' of 'infra' zijn`);
     slugs.add(x.slug);
     if (x.onSite) ['summary', 'body'].forEach((f) => text(x[f], `${where}: ${f} (nodig voor de website)`));
     if (x.onCv) text(x.cvSummary, `${where}: cv-tekst (nodig voor de cv)`);

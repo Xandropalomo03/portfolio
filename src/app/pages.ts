@@ -31,6 +31,7 @@ abstract class Page {
         <div class="actions">
           <a class="btn primary" [routerLink]="['/', lang(), 'projects']">{{ t().viewProjects }} →</a>
           <a class="btn" [href]="pdf()" download>{{ t().downloadCv }}</a>
+          <a class="btn" [href]="'https://' + profile.contact.github" rel="noopener" target="_blank">GitHub ↗</a>
         </div>
       </div>
       <!-- Decorative: a trimmed Ansible run from the IaC project. -->
@@ -123,6 +124,7 @@ database   <span class="s">ok=42</span>  changed=0  failed=0</div>
       </div>
       <div class="actions">
         <a class="btn primary" [routerLink]="['/', lang(), 'contact']">{{ t().contact }}</a>
+        <a class="btn" [href]="'https://' + profile.contact.github" rel="noopener" target="_blank">GitHub ↗</a>
         <a class="btn" [href]="'https://' + profile.contact.linkedin" rel="noopener" target="_blank">LinkedIn ↗</a>
       </div>
     </section>
@@ -145,20 +147,32 @@ export class Home extends Page {
   template: `
     <h1>{{ t().projects }}</h1>
     <p class="lead">{{ t().projectsIntro }}</p>
-    <div class="cards">
-      @for (p of projects; track p.slug) {
-        <a class="card" [routerLink]="['/', lang(), 'projects', p.slug]">
-          @if (p.image) {<img [src]="p.image" alt="" width="1600" height="900" loading="lazy" />}
-          <h2>{{ p.title | tr: lang() }}</h2>
-          <p>{{ p.summary | tr: lang() }}</p>
-          <ul class="tags">@for (tag of p.tags; track tag) {<li>{{ tag }}</li>}</ul>
-        </a>
+    @for (g of groups; track g.key) {
+      @if (g.items.length) {
+        <section class="project-group">
+          <h2>{{ t()[g.key] }}</h2>
+          <p class="muted">{{ t()[g.intro] }}</p>
+          <div class="cards">
+            @for (p of g.items; track p.slug) {
+              <a class="card" [routerLink]="['/', lang(), 'projects', p.slug]">
+                @if (p.image) {<img [src]="p.image" alt="" width="1600" height="900" loading="lazy" />}
+                <h3>{{ p.title | tr: lang() }}</h3>
+                <p>{{ p.summary | tr: lang() }}</p>
+                <ul class="tags">@for (tag of p.tags; track tag) {<li>{{ tag }}</li>}</ul>
+              </a>
+            }
+          </div>
+        </section>
       }
-    </div>
+    }
   `,
 })
 export class Projects extends Page {
-  protected readonly projects = projects;
+  // Security work first, so it reads as one body of work; a project without a category lands in "infra".
+  protected readonly groups = [
+    { key: 'groupSecurity', intro: 'groupSecurityIntro', items: projects.filter((p) => p.category === 'security') },
+    { key: 'groupInfra', intro: 'groupInfraIntro', items: projects.filter((p) => p.category !== 'security') },
+  ] as const;
   constructor() {
     super();
     seo(() => ({ title: this.t().projects, description: this.t().projectsIntro }));

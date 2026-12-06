@@ -23,6 +23,7 @@ fails((c) => (c.experience[0].end = '2024-01'), 'einddatum ligt voor de startdat
 fails((c) => (c.certificates[0].date = '05/2025'), 'datum moet JJJJ-MM zijn');
 fails((c) => (c.skills[0].items.en = ''), 'Engelse tekst ontbreekt');
 fails((c) => (c.projects[1].slug = c.projects[0].slug), 'slug bestaat al');
+fails((c) => (c.projects[0].category = 'other'), 'sectie moet');
 
 // Filtering and sorting
 const c = validate(base());
