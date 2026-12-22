@@ -3,6 +3,9 @@
 {
   "name": "portfolio",
   "compatibility_date": "2026-10-01",
+  "routes": [{ "pattern": "xandropalomo.com", "custom_domain": true }],
+  // Defaults to false once routes are set; keeps old workers.dev links working.
+  "workers_dev": true,
   "assets": {
     "directory": "./dist/portfolio/browser",
     "not_found_handling": "404-page",

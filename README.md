@@ -45,9 +45,9 @@ Build-instellingen in Cloudflare (**Settings → Build**):
 
 Node-versie komt uit `.node-version` (24).
 
-Het publieke adres staat in `src/content/site.json`. Pas het daar aan zodra je een eigen domein hebt: canonical-links, hreflang, Open Graph, `sitemap.xml` en `robots.txt` (gemaakt door `scripts/postbuild.mjs`) volgen automatisch.
+Het publieke adres staat in `src/content/site.json`. Verander je van domein, pas het dan daar en in `wrangler.jsonc` (`routes`) aan: canonical-links, hreflang, Open Graph, `sitemap.xml` en `robots.txt` (gemaakt door `scripts/postbuild.mjs`) volgen automatisch.
 
-Elke push naar `main` (ook een opslag via het CMS) bouwt de site opnieuw. `public/_redirects` stuurt `/` naar `/nl`, `public/_headers` zet basis-security-headers, en de `postbuild`-stap maakt een `404.html` die onbekende URL's naar de homepage brengt. Een eigen domein koppel je later via **Custom domains** in hetzelfde project.
+Elke push naar `main` (ook een opslag via het CMS) bouwt de site opnieuw. `public/_redirects` stuurt `/` naar `/nl`, `public/_headers` zet basis-security-headers, en de `postbuild`-stap maakt een `404.html` die onbekende URL's naar de homepage brengt.
 
 ## CMS
 
